@@ -176,7 +176,7 @@ public sealed class Renderer
                 if (cell.State == CellState.Revealed)
                 {
                     DrawRevealedBackground(r, Theme.RevealedCell);
-                    if (cell.AdjacentMines > 0) DrawNumber(r, cell.AdjacentMines);
+                    if (cell.AdjacentMines > 0) DrawNumber(r, cell.AdjacentMines, cell);
                 }
                 else if (lost && cell.IsMine && cell.State != CellState.Flagged)
                 {
@@ -231,7 +231,7 @@ public sealed class Renderer
         );
     }
 
-    private static void DrawNumber(Rectangle r, int n)
+    private static void DrawNumber(Rectangle r, int n, Cell cell)
     {
         Texture2D texture = n switch
         {
@@ -246,16 +246,31 @@ public sealed class Renderer
             _ => default
         };
 
+        Texture2D unknownTile = Theme.unknownTile;
+
         if (texture.Id == 0) return;
 
-        Raylib.DrawTexturePro(
-            texture,
-            new Rectangle(0, 0, texture.Width, texture.Height),
-            r,
-            Vector2.Zero,
-            0f,
-            Color.White
-        );
+        if (!cell.IsUnknownTile)
+        {
+            Raylib.DrawTexturePro(
+                texture,
+                new Rectangle(0, 0, texture.Width, texture.Height),
+                r,
+                Vector2.Zero,
+                0f,
+                Color.White
+            );
+        } else
+        {
+            Raylib.DrawTexturePro(
+                unknownTile,
+                new Rectangle(0, 0, texture.Width, texture.Height),
+                r,
+                Vector2.Zero,
+                0f,
+                Color.White
+            );
+        }
     }
 
     private static void DrawFlag(Rectangle r)

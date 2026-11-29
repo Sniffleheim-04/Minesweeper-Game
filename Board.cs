@@ -183,6 +183,16 @@ public sealed class Board
             Cells[index % Columns, index / Columns].IsMine = true;
         }
 
+        for (int i = 0; i < MineCount; i++)
+        {
+            int j = _rng.Next(i, candidates.Count);
+            (candidates[i], candidates[j]) = (candidates[j], candidates[i]);
+            
+            int index = candidates[i];
+            if (Cells[index % Columns, index / Columns].IsMine == true) continue;
+            Cells[index % Columns, index / Columns].IsUnknownTile = true;
+        }
+
         for (int x = 0; x < Columns; x++)
         {
             for (int y = 0; y < Rows; y++)

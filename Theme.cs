@@ -73,6 +73,7 @@ public static class Theme
     public static Texture2D openTexture;
     public static Texture2D questionTexture;
     public static Texture2D wrongTexture;
+    public static Texture2D unknownTile;
 
     public static Image icon;
 
@@ -98,6 +99,7 @@ public static class Theme
         openTexture = Raylib.LoadTexture("assets/images/open.png");
         questionTexture = Raylib.LoadTexture("assets/images/question.png");
         wrongTexture = Raylib.LoadTexture("assets/images/wrong.png");
+        unknownTile = Raylib.LoadTexture("assets/images/unknown_tile.png");
 
         icon = Raylib.LoadImage("assets/images/mine.png");
     }

@@ -43,3 +43,4 @@ C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\num_8
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\open.png
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\question.png
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\wrong.png
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\unknown_tile.png
