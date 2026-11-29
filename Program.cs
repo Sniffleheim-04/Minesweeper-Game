@@ -1,3 +1,3 @@
 using MarkAndSweep;
 
-new Game().Run();
+new Game().Run(); // Single Entry Point
