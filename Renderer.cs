@@ -62,7 +62,7 @@ public sealed class Renderer
         DrawCounter(layout.MineCounter, board.MinesRemaining);
         DrawCounter(layout.TimerRect, Math.Min(999, (int)elapsed));
 
-        DrawFace(layout.FaceButton, board.Status, grabbing);
+        // DrawFace(layout.FaceButton, board.Status, grabbing);
     }
 
     private static void DrawCounter(Rectangle r, int value)
