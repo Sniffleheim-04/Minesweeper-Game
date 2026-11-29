@@ -246,8 +246,8 @@ public sealed class Board
 
     private void InsertSkillTile()
     {
-        int x = (int) _rng.NextInt64(1, Rows);
-        int y = (int) _rng.NextInt64(1, Columns);
+        int x = (int) _rng.NextInt64(1, Columns);
+        int y = (int) _rng.NextInt64(1, Rows);
         
         int skillRng = (int) _rng.NextInt64(1, 4);
         CellSkill skill = skillRng switch
