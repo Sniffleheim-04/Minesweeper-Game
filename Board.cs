@@ -190,7 +190,9 @@ public sealed class Board
             (candidates[i], candidates[j]) = (candidates[j], candidates[i]);
             
             int index = candidates[i];
-            if (Cells[index % Columns, index / Columns].IsMine == true) continue;
+
+            // Checks if candidate cell is already revealed and not a mine
+            if (Cells[index % Columns, index / Columns].IsMine == true && Cells[index % Columns, index / Columns].State == CellState.Revealed) continue;
             Cells[index % Columns, index / Columns].IsUnknownTile = true;
         }
 
