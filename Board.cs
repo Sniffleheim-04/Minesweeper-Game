@@ -183,6 +183,7 @@ public sealed class Board
             Cells[index % Columns, index / Columns].IsMine = true;
         }
 
+        // Partial Fisher-Yates shuffle: insert unknown tiles
         for (int i = 0; i < MineCount; i++)
         {
             int j = _rng.Next(i, candidates.Count);
