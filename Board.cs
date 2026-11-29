@@ -136,10 +136,11 @@ public sealed class Board
     /// <summary>Iterative flood fill (no recursion, so Expert boards can't overflow the stack).</summary>
     private void FloodReveal(int startX, int startY)
     {
-        PlaySound(SFX.FloodReveal);
         var stack = new Stack<(int X, int Y)>();
         stack.Push((startX, startY));
 
+        int floodSoundThreshold = 0;
+        
         while (stack.Count > 0)
         {
             var (x, y) = stack.Pop();
@@ -148,12 +149,22 @@ public sealed class Board
 
             cell.State = CellState.Revealed;
             _revealedSafeCells++;
+            floodSoundThreshold++;
 
             if (cell.AdjacentMines != 0) continue;
 
             foreach (var (nx, ny) in Neighbors(x, y))
                 if (Cells[nx, ny].State == CellState.Hidden)
                     stack.Push((nx, ny));
+
+        }
+
+        if (floodSoundThreshold > 1)
+        {
+            PlaySound(SFX.FloodReveal);
+        } else
+        {
+            PlaySound(SFX.RevealCell);
         }
     }
 
