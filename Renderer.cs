@@ -196,18 +196,25 @@ public sealed class Renderer
                     bool hot = hover.HasValue && hover.Value.X == x && hover.Value.Y == y
                                && board.Status is GameStatus.Ready or GameStatus.Playing;
 
-                    DrawCell(r, raised: hot);
+                    DrawCell(r, raised: hot, cell);
                     if (cell.State == CellState.Flagged) DrawFlag(r);
                 }
             }
         }
     }
 
-    private static void DrawCell(Rectangle r, bool raised)
+    private static void DrawCell(Rectangle r, bool raised, Cell cell)
     {
-        Texture2D texture = raised
-            ? Theme.hoverTexture
-            : Theme.hiddenTexture;
+        // Texture2D texture = raised ? Theme.hoverTexture : Theme.hiddenTexture;
+
+        Texture2D texture = cell.Skill switch
+        {
+            CellSkill.None => Theme.hiddenTexture,
+            CellSkill.Shield => Theme.faceCoolTexture,
+            CellSkill.DestroyTile => Theme.faceDeadTexture,
+            CellSkill.RevealRandomMines => Theme.faceHappyTexture,
+            _ => Theme.hiddenTexture
+        };
 
         Raylib.DrawTexturePro(
             texture,

@@ -183,6 +183,11 @@ public sealed class Board
             Cells[index % Columns, index / Columns].IsMine = true;
         }
 
+        for (int i = 0; i < (int) _rng.NextInt64(1, 10); i++)
+        {
+            InsertSkillTile();
+        }
+
         // Partial Fisher-Yates shuffle: insert unknown tiles
         for (int i = 0; i < MineCount; i++)
         {
@@ -218,6 +223,27 @@ public sealed class Board
                 int nx = x + dx, ny = y + dy;
                 if (InBounds(nx, ny)) yield return (nx, ny);
             }
+        }
+    }
+
+    private void InsertSkillTile()
+    {
+        int x = (int) _rng.NextInt64(1, Rows);
+        int y = (int) _rng.NextInt64(1, Columns);
+        
+        int skillRng = (int) _rng.NextInt64(1, 4);
+        CellSkill skill = skillRng switch
+        {
+            1 => CellSkill.Shield,
+            2 => CellSkill.DestroyTile,
+            3 => CellSkill.RevealRandomMines,
+            _ => CellSkill.None
+        };
+
+        // Checks if candidate cell is already revealed and not a mine
+        if (Cells[x, y].State == CellState.Hidden)
+        {
+            Cells[x, y].Skill = skill;
         }
     }
 }
