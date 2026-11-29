@@ -109,6 +109,7 @@ public static class Theme
     public static Sound flagPlace;
     public static Sound flagRemove;
     public static Sound mineExplode;
+    public static Sound win;
 
     public static void InitSoundAssets()
     {
@@ -117,5 +118,6 @@ public static class Theme
         flagRemove = Raylib.LoadSound("assets/sound/flag_remove.wav");
         floodReveal = Raylib.LoadSound("assets/sound/flood_reveal.wav");
         mineExplode = Raylib.LoadSound("assets/sound/mine_explode.wav");
+        win = Raylib.LoadSound("assets/sound/win.wav");
     }
 }

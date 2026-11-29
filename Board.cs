@@ -19,10 +19,12 @@ public sealed class Board
         FlagPlace,
         FlagRemove,
         FloodReveal,
-        MineExplode
+        MineExplode,
+        Win
     }
 
     private readonly Random _rng;
+    private Sound sound;
     private int _revealedSafeCells;
 
     public int Columns { get; }
@@ -161,6 +163,7 @@ public sealed class Board
         if (_revealedSafeCells != Columns * Rows - MineCount) return;
 
         Status = GameStatus.Won;
+        PlaySound(SFX.Win);
 
         // Auto-flag all mines as the victory state.
         foreach (Cell cell in Cells)
@@ -264,16 +267,22 @@ public sealed class Board
 
     private void PlaySound(SFX sfx)
     {
-        Sound s = sfx switch
+        if (Raylib.IsSoundPlaying(sound))
+        {
+            Raylib.StopSound(sound);
+        }
+
+        sound = sfx switch
         {
             SFX.RevealCell => Theme.cellReveal,
             SFX.FlagPlace => Theme.flagPlace,
             SFX.FlagRemove => Theme.flagRemove,
             SFX.FloodReveal => Theme.floodReveal,
             SFX.MineExplode => Theme.mineExplode,
+            SFX.Win => Theme.win,
             _ => Theme.cellReveal
         };
 
-        Raylib.PlaySound(s);
+        Raylib.PlaySound(sound);
     }
 }
