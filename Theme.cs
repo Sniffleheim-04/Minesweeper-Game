@@ -103,4 +103,19 @@ public static class Theme
 
         icon = Raylib.LoadImage("assets/images/mine.png");
     }
+
+    public static Sound cellReveal;
+    public static Sound floodReveal;
+    public static Sound flagPlace;
+    public static Sound flagRemove;
+    public static Sound mineExplode;
+
+    public static void InitSoundAssets()
+    {
+        cellReveal = Raylib.LoadSound("assets/sound/cell_reveal.wav");
+        flagPlace = Raylib.LoadSound("assets/sound/flag_place.wav");
+        flagRemove = Raylib.LoadSound("assets/sound/flag_remove.wav");
+        floodReveal = Raylib.LoadSound("assets/sound/flood_reveal.wav");
+        mineExplode = Raylib.LoadSound("assets/sound/mine_explode.wav");
+    }
 }

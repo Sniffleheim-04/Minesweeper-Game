@@ -1,3 +1,5 @@
+using Raylib_cs;
+
 namespace MarkAndSweep;
 
 public enum GameStatus
@@ -11,6 +13,15 @@ public enum GameStatus
 /// <summary>Pure game logic: no rendering or input in here.</summary>
 public sealed class Board
 {
+    private enum SFX
+    {
+        RevealCell,
+        FlagPlace,
+        FlagRemove,
+        FloodReveal,
+        MineExplode
+    }
+
     private readonly Random _rng;
     private int _revealedSafeCells;
 
@@ -65,10 +76,12 @@ public sealed class Board
         {
             case CellState.Hidden:
                 cell.State = CellState.Flagged;
+                PlaySound(SFX.FlagPlace);
                 FlagsPlaced++;
                 break;
             case CellState.Flagged:
                 cell.State = CellState.Hidden;
+                PlaySound(SFX.FlagRemove);
                 FlagsPlaced--;
                 break;
         }
@@ -110,6 +123,7 @@ public sealed class Board
         if (cell.IsMine)
         {
             cell.Exploded = true;
+            PlaySound(SFX.MineExplode);
             Status = GameStatus.Lost;
             return;
         }
@@ -120,6 +134,7 @@ public sealed class Board
     /// <summary>Iterative flood fill (no recursion, so Expert boards can't overflow the stack).</summary>
     private void FloodReveal(int startX, int startY)
     {
+        PlaySound(SFX.FloodReveal);
         var stack = new Stack<(int X, int Y)>();
         stack.Push((startX, startY));
 
@@ -245,5 +260,20 @@ public sealed class Board
         {
             Cells[x, y].Skill = skill;
         }
+    }
+
+    private void PlaySound(SFX sfx)
+    {
+        Sound s = sfx switch
+        {
+            SFX.RevealCell => Theme.cellReveal,
+            SFX.FlagPlace => Theme.flagPlace,
+            SFX.FlagRemove => Theme.flagRemove,
+            SFX.FloodReveal => Theme.floodReveal,
+            SFX.MineExplode => Theme.mineExplode,
+            _ => Theme.cellReveal
+        };
+
+        Raylib.PlaySound(s);
     }
 }

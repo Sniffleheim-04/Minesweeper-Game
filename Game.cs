@@ -27,6 +27,9 @@ public sealed class Game
     {
         Raylib.InitWindow(_layout.WindowWidth, _layout.WindowHeight, "Mark-and-Sweep");
         Theme.InitTextures();
+        Raylib.SetAudioStreamBufferSizeDefault(1024); 
+        Raylib.InitAudioDevice();
+        Theme.InitSoundAssets();
         Raylib.SetWindowIcon(Theme.icon);
         Raylib.UnloadImage(Theme.icon);
         Raylib.SetTargetFPS(60);
@@ -37,6 +40,7 @@ public sealed class Game
             Draw();
         }
 
+        Raylib.CloseAudioDevice();
         Raylib.CloseWindow();
     }
 

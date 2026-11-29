@@ -44,3 +44,8 @@ C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\open.
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\question.png
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\wrong.png
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\unknown_tile.png
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\cell_reveal.wav
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\flag_place.wav
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\flag_remove.wav
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\flood_reveal.wav
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\mine_explode.wav
