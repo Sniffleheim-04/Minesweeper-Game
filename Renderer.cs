@@ -196,14 +196,14 @@ public sealed class Renderer
                     bool hot = hover.HasValue && hover.Value.X == x && hover.Value.Y == y
                                && board.Status is GameStatus.Ready or GameStatus.Playing;
 
-                    DrawCell(r, raised: hot, cell);
+                    DrawCell(r, raised: hot, cell, board, layout);
                     if (cell.State == CellState.Flagged) DrawFlag(r);
                 }
             }
         }
     }
 
-    private static void DrawCell(Rectangle r, bool raised, Cell cell)
+    private static void DrawCell(Rectangle r, bool raised, Cell cell, Board board, Layout layout)
     {
         // Texture2D texture = raised ? Theme.hoverTexture : Theme.hiddenTexture;
 
@@ -224,6 +224,15 @@ public sealed class Renderer
             0f,
             Color.White
         );
+
+        // Check if cursor is hovering over tile
+        if (Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), r))
+        {
+            if (board.Status is GameStatus.Ready || board.Status is GameStatus.Playing)
+            {
+                DrawHoverOverlay(r);
+            }
+        }
     }
 
     private static void DrawRevealedBackground(Rectangle r, Color fill)
@@ -409,6 +418,13 @@ public sealed class Renderer
     {
         float rad = degrees * MathF.PI / 180f;
         return new Vector2(center.X + MathF.Cos(rad) * radius, center.Y + MathF.Sin(rad) * radius);
+    }
+
+    private static void DrawHoverOverlay(Rectangle r)
+    {
+        Color hoverColor = new Color(255, 255, 255, 75);
+
+        Raylib.DrawRectangleRec(r, hoverColor);
     }
 
     #endregion
