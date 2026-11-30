@@ -61,6 +61,14 @@ public sealed class Board
         if (!InBounds(x, y) || Status is GameStatus.Won or GameStatus.Lost) return;
         if (Cells[x, y].State != CellState.Hidden) return;
 
+        if (Status == GameStatus.Playing)
+        {
+            for (int i = 0; i < (int) _rng.NextInt64(0, 2); i++)
+            {
+                InsertSkillTile();
+            }
+        }
+
         if (Status == GameStatus.Ready)
         {
             PlaceMines(x, y);
@@ -133,24 +141,27 @@ public sealed class Board
             return;
         }
 
-        FloodReveal(x, y);
+        FloodReveal(x, y, cell);
     }
 
     /// <summary>Iterative flood fill (no recursion, so Expert boards can't overflow the stack).</summary>
-    private void FloodReveal(int startX, int startY)
+    private void FloodReveal(int startX, int startY, Cell c)
     {
         var stack = new Stack<(int X, int Y)>();
         stack.Push((startX, startY));
 
         int floodSoundThreshold = 0;
-        
+        CellSkill skill = CellSkill.None;
+
         while (stack.Count > 0)
         {
             var (x, y) = stack.Pop();
             Cell cell = Cells[x, y];
             if (cell.State != CellState.Hidden || cell.IsMine) continue;
 
-            cell.State = CellState.Revealed;
+            CellSkill temp = cell.RevealCell();
+            if (temp != CellSkill.None) skill = temp;
+
             _revealedSafeCells++;
             floodSoundThreshold++;
 
@@ -162,13 +173,15 @@ public sealed class Board
 
         }
 
-        if (floodSoundThreshold > 1)
-        {
+        if (floodSoundThreshold > 1 && skill == CellSkill.None)
             PlaySound(SFX.FloodReveal);
-        } else
-        {
+        else if (skill != CellSkill.None)
+            PlaySound(SFX.SKillTileGet);
+        else
             PlaySound(SFX.RevealCell);
-        }
+
+
+        
     }
 
     private void CheckWin()
@@ -213,11 +226,6 @@ public sealed class Board
 
             int index = candidates[i];
             Cells[index % Columns, index / Columns].IsMine = true;
-        }
-
-        for (int i = 0; i < (int) _rng.NextInt64(1, 10); i++)
-        {
-            InsertSkillTile();
         }
 
         // Partial Fisher-Yates shuffle: insert unknown tiles
@@ -277,6 +285,7 @@ public sealed class Board
         {
             Cells[x, y].Skill = skill;
         }
+        PlaySound(SFX.SKillTileAppear);
     }
 
     private void PlaySound(SFX sfx)

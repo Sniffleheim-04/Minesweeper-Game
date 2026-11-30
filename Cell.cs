@@ -24,4 +24,30 @@ public sealed class Cell
     public int AdjacentMines { get; set; }
     public bool Exploded { get; set; }
     public bool IsUnknownTile { get; set; }
+
+    public CellSkill RevealCell()
+    {
+        State = CellState.Revealed;
+
+        if (Skill == CellSkill.None) return CellSkill.None;
+
+        switch (Skill)
+        {
+            case CellSkill.Shield:
+                Console.WriteLine("Obtained: Shield");
+                return CellSkill.Shield;
+
+            case CellSkill.DestroyTile:
+                Console.WriteLine("Obtained: Tile Destroyer");
+                return CellSkill.DestroyTile;
+
+            case CellSkill.RevealRandomMines:
+                Console.WriteLine("Obtained: Detector");
+                return CellSkill.RevealRandomMines;
+
+            default:
+                return CellSkill.None;;
+        }
+        
+    }
 }
