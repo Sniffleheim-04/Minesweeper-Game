@@ -110,6 +110,9 @@ public static class Theme
     public static Sound flagRemove;
     public static Sound mineExplode;
     public static Sound win;
+    public static Sound skillTileAppear;
+    public static Sound skillTileGet;
+    public static Sound skillTileShield;
 
     public static void InitSoundAssets()
     {
@@ -119,5 +122,8 @@ public static class Theme
         floodReveal = Raylib.LoadSound("assets/sound/flood_reveal.wav");
         mineExplode = Raylib.LoadSound("assets/sound/mine_explode.wav");
         win = Raylib.LoadSound("assets/sound/win.wav");
+        skillTileAppear = Raylib.LoadSound("assets/sound/skill_tile_appear.wav");
+        skillTileGet = Raylib.LoadSound("assets/sound/skill_tile_get.wav");
+        skillTileShield = Raylib.LoadSound("assets/sound/skill_tile_shield.wav");
     }
 }

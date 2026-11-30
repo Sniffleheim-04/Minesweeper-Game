@@ -50,3 +50,6 @@ C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\flag_r
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\flood_reveal.wav
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\mine_explode.wav
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\win.wav
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\skill_tile_appear.wav
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\skill_tile_get.wav
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\skill_tile_shield.wav

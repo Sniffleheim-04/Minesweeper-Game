@@ -20,7 +20,10 @@ public sealed class Board
         FlagRemove,
         FloodReveal,
         MineExplode,
-        Win
+        Win,
+        SKillTileAppear,
+        SKillTileGet,
+        SKillTileShield
     }
 
     private readonly Random _rng;
@@ -291,6 +294,9 @@ public sealed class Board
             SFX.FloodReveal => Theme.floodReveal,
             SFX.MineExplode => Theme.mineExplode,
             SFX.Win => Theme.win,
+            SFX.SKillTileAppear => Theme.skillTileAppear,
+            SFX.SKillTileGet => Theme.skillTileGet,
+            SFX.SKillTileShield => Theme.skillTileShield,
             _ => Theme.cellReveal
         };
 
