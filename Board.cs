@@ -1,3 +1,5 @@
+using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
 using Raylib_cs;
 
 namespace MarkAndSweep;
@@ -38,6 +40,13 @@ public sealed class Board
     public int FlagsPlaced { get; private set; }
     public int MinesRemaining => MineCount - FlagsPlaced;
 
+    private int _shieldCount;
+    public int ShieldCount
+    {
+        get => _shieldCount;
+        set => _shieldCount = Math.Clamp(value, 0, 3);
+    }
+
     public Board(Difficulty difficulty, Random? rng = null)
     {
         Columns = difficulty.Columns;
@@ -59,16 +68,7 @@ public sealed class Board
     public void Reveal(int x, int y)
     {
         if (!InBounds(x, y) || Status is GameStatus.Won or GameStatus.Lost) return;
-        if (Cells[x, y].State != CellState.Hidden) return;
-
-        // Ensures that skill tiles do not appear on the first click
-        if (Status == GameStatus.Playing)
-        {
-            for (int i = 0; i < (int) _rng.NextInt64(0, 2); i++)
-            {
-                InsertSkillTile();
-            }
-        }
+        if (Cells[x, y].State != CellState.Hidden) return;   
 
         if (Status == GameStatus.Ready)
         {
@@ -91,6 +91,28 @@ public sealed class Board
             case CellState.Hidden:
                 cell.State = CellState.Flagged;
                 PlaySound(SFX.FlagPlace);
+
+                if (cell.Skill != CellSkill.None) // Moves the current housed skill of the cell to a random adjacent cell
+                {
+                    CellSkill currentSkill = cell.Skill;
+                    cell.Skill = CellSkill.None;
+                    
+                    var availableNeighbors = new List<(int X, int Y)>();
+                    foreach (var (nx, ny) in Neighbors(x, y))
+                    {
+                        if (Cells[nx, ny].State == CellState.Hidden && Cells[nx, ny].Skill == CellSkill.None)
+                        {
+                            availableNeighbors.Add((nx, ny));
+                        }     
+                    }
+                    
+                    if (availableNeighbors.Count > 0)
+                    {
+                        int targetCell = (int) _rng.NextInt64(0, availableNeighbors.Count);
+                        Cells[availableNeighbors[targetCell].X, availableNeighbors[targetCell].Y].Skill = currentSkill;
+                    }
+                }
+
                 FlagsPlaced++;
                 break;
             case CellState.Flagged:
@@ -142,6 +164,8 @@ public sealed class Board
             return;
         }
 
+        InsertSkillTile(x, y);
+
         FloodReveal(x, y, cell);
     }
 
@@ -162,6 +186,7 @@ public sealed class Board
 
             CellSkill temp = cell.RevealCell(); // Returns the cell skill
             if (temp != CellSkill.None) skill = temp;
+            if (cell.Skill != CellSkill.None) cell.Skill = CellSkill.None;
 
             _revealedSafeCells++;
             floodSoundThreshold++;
@@ -268,10 +293,16 @@ public sealed class Board
         }
     }
 
-    private void InsertSkillTile()
+    private void InsertSkillTile(int startX, int startY)
     {
-        int x = (int) _rng.NextInt64(1, Columns);
-        int y = (int) _rng.NextInt64(1, Rows);
+        int chance = (int) _rng.NextInt64(0, 100);
+        if (Status != GameStatus.Playing) return;
+        if (Status == GameStatus.Won || Status == GameStatus.Lost) return;
+        if (chance <= 0) return;
+
+        List<Cell> availableCells = new List<Cell>();
+        int maxSkillTiles = 5;
+        int currentSkillTiles = 0;
         
         int skillRng = (int) _rng.NextInt64(1, 4);
         CellSkill skill = skillRng switch
@@ -282,12 +313,19 @@ public sealed class Board
             _ => CellSkill.None
         };
 
-        // Checks if candidate cell is already revealed and not a mine
-        if (Cells[x, y].State == CellState.Hidden)
+        foreach (Cell cell in Cells)
         {
-            Cells[x, y].Skill = skill;
+            if (Cells[startX, startY] == cell) continue;
+            if (cell.State == CellState.Hidden && cell.Skill == CellSkill.None) availableCells.Add(cell);  
+            if (cell.Skill != CellSkill.None) currentSkillTiles++;
         }
-        PlaySound(SFX.SKillTileAppear);
+        
+        if (currentSkillTiles <= maxSkillTiles && availableCells.Count > 0)
+        {
+            int targetCell = (int) _rng.NextInt64(0, availableCells.Count - 1);
+            availableCells[targetCell].Skill = skill;
+            Raylib.PlaySound(Theme.skillTileAppear); 
+        }
     }
 
     private void PlaySound(SFX sfx)
