@@ -61,6 +61,7 @@ public sealed class Board
         if (!InBounds(x, y) || Status is GameStatus.Won or GameStatus.Lost) return;
         if (Cells[x, y].State != CellState.Hidden) return;
 
+        // Ensures that skill tiles do not appear on the first click
         if (Status == GameStatus.Playing)
         {
             for (int i = 0; i < (int) _rng.NextInt64(0, 2); i++)
@@ -159,7 +160,7 @@ public sealed class Board
             Cell cell = Cells[x, y];
             if (cell.State != CellState.Hidden || cell.IsMine) continue;
 
-            CellSkill temp = cell.RevealCell();
+            CellSkill temp = cell.RevealCell(); // Returns the cell skill
             if (temp != CellSkill.None) skill = temp;
 
             _revealedSafeCells++;
@@ -173,6 +174,7 @@ public sealed class Board
 
         }
 
+        // Play the right sound
         if (floodSoundThreshold > 1 && skill == CellSkill.None)
             PlaySound(SFX.FloodReveal);
         else if (skill != CellSkill.None)
