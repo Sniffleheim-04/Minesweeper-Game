@@ -1,5 +1,3 @@
-using System.Reflection;
-using System.Security.Cryptography.X509Certificates;
 using Raylib_cs;
 
 namespace MarkAndSweep;
@@ -39,6 +37,7 @@ public sealed class Board
     public GameStatus Status { get; private set; } = GameStatus.Ready;
     public int FlagsPlaced { get; private set; }
     public int MinesRemaining => MineCount - FlagsPlaced;
+    public bool SkillTilesCanBeSpawned = false;
 
     private int _shieldCount;
     public int ShieldCount
@@ -78,6 +77,9 @@ public sealed class Board
 
         RevealCell(x, y);
         CheckWin();
+
+        InsertSkillTile(x, y);
+        SkillTilesCanBeSpawned = true;
     }
 
     /// <summary>Toggle a flag on a hidden cell.</summary>
@@ -145,6 +147,9 @@ public sealed class Board
                 RevealCell(nx, ny);
 
         CheckWin();
+
+        InsertSkillTile(x, y);
+        SkillTilesCanBeSpawned = true;
     }
 
     // --------------------------------------------------------------- internals
@@ -161,10 +166,9 @@ public sealed class Board
             cell.Exploded = true;
             PlaySound(SFX.MineExplode);
             Status = GameStatus.Lost;
+            Console.WriteLine("BOOOOM! YOU LOST!");
             return;
         }
-
-        InsertSkillTile(x, y);
 
         FloodReveal(x, y, cell);
     }
@@ -176,7 +180,7 @@ public sealed class Board
         stack.Push((startX, startY));
 
         int floodSoundThreshold = 0;
-        CellSkill skill = CellSkill.None;
+        bool skillCollected = false;
 
         while (stack.Count > 0)
         {
@@ -185,7 +189,7 @@ public sealed class Board
             if (cell.State != CellState.Hidden || cell.IsMine) continue;
 
             CellSkill temp = cell.RevealCell(); // Returns the cell skill
-            if (temp != CellSkill.None) skill = temp;
+            if (temp != CellSkill.None) skillCollected = true;
             if (cell.Skill != CellSkill.None) cell.Skill = CellSkill.None;
 
             _revealedSafeCells++;
@@ -200,15 +204,12 @@ public sealed class Board
         }
 
         // Play the right sound
-        if (floodSoundThreshold > 1 && skill == CellSkill.None)
-            PlaySound(SFX.FloodReveal);
-        else if (skill != CellSkill.None)
+        if (skillCollected)
             PlaySound(SFX.SKillTileGet);
+        else if (floodSoundThreshold > 1)
+            PlaySound(SFX.FloodReveal);
         else
             PlaySound(SFX.RevealCell);
-
-
-        
     }
 
     private void CheckWin()
@@ -293,11 +294,12 @@ public sealed class Board
         }
     }
 
-    private void InsertSkillTile(int startX, int startY)
+    public void InsertSkillTile(int startX, int startY)
     {
         int chance = (int) _rng.NextInt64(0, 100);
         if (Status != GameStatus.Playing) return;
         if (Status == GameStatus.Won || Status == GameStatus.Lost) return;
+        if (!SkillTilesCanBeSpawned) return;
         if (chance <= 0) return;
 
         List<Cell> availableCells = new List<Cell>();
