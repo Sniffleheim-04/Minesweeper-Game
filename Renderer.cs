@@ -226,7 +226,7 @@ public sealed class Renderer
         );
 
         // Check if cursor is hovering over tile
-        if (Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), r))
+        if (raised)
         {
             if (board.Status is GameStatus.Ready || board.Status is GameStatus.Playing)
             {
