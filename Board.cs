@@ -158,6 +158,45 @@ public sealed class Board
         }
     }
 
+    public void DestroyTile(int x, int y)
+    {
+        if (!InBounds(x, y) || Status is GameStatus.Won or GameStatus.Lost)
+            return;
+
+        Cell cell = Cells[x, y];
+
+        if (cell.State != CellState.Hidden)
+            return;
+
+        if (Status == GameStatus.Ready)
+        {
+            PlaceMines(x, y);
+            Status = GameStatus.Playing;
+            cell = Cells[x, y];
+        }
+
+        if (cell.IsMine)
+        {
+            cell.IsMine = false;
+            MineCount--;
+
+            UpdateAdjacentMineCount();
+
+            _soundManager.RequestSound(SoundPriority.SkillTileShield);
+        }
+
+        RevealCell(x, y);
+
+        if (Status == GameStatus.Playing)
+        {
+            InsertSkillTile(x, y);
+            SkillTilesCanBeSpawned = true;
+        }
+
+        CheckWin();
+        _soundManager.PlayPendingSound();
+    }
+
     // --------------------------------------------------------------- internals
 
     private void RevealCell(int x, int y)
