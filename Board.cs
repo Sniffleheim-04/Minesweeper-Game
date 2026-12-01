@@ -30,7 +30,7 @@ public sealed class Board
     public bool SkillTilesCanBeSpawned = false;
 
     private int _skillShieldCount;
-    public int MaxShieldCount = 1;
+    public int MaxShieldCount = 3;
     public int SkillShieldCount
     {
         get => _skillShieldCount;
