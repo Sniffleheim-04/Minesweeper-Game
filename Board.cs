@@ -32,7 +32,7 @@ public sealed class Board
 
     public int Columns { get; }
     public int Rows { get; }
-    public int MineCount { get; }
+    public int MineCount { get; set; }
     public Cell[,] Cells { get; }
     public GameStatus Status { get; private set; } = GameStatus.Ready;
     public int FlagsPlaced { get; private set; }
@@ -82,6 +82,7 @@ public sealed class Board
 
         InsertSkillTile(x, y);
         SkillTilesCanBeSpawned = true;
+        UpdateAdjacentMineCount();
     }
 
     /// <summary>Toggle a flag on a hidden cell.</summary>
@@ -161,6 +162,7 @@ public sealed class Board
         {
             InsertSkillTile(x, y);
             SkillTilesCanBeSpawned = true;
+            UpdateAdjacentMineCount();
         }
     }
 
@@ -175,11 +177,21 @@ public sealed class Board
 
         if (cell.IsMine)
         {
-            cell.Exploded = true;
-            PlaySound(SFX.MineExplode);
-            Status = GameStatus.Lost;
-            Console.WriteLine("BOOOOM! YOU LOST!");
-            return;
+            if (SkillShieldCount > 0)
+            {
+                PlaySound(SFX.SKillTileShield);
+                SkillShieldCount--;
+                MineCount--;
+                cell.IsMine = false;
+                
+            } else
+            {
+                cell.Exploded = true;
+                PlaySound(SFX.MineExplode);
+                Status = GameStatus.Lost;
+                Console.WriteLine("BOOOOM! YOU LOST!");
+                return;
+            }
         }
 
         FloodReveal(x, y, cell);
@@ -291,6 +303,11 @@ public sealed class Board
             Cells[index % Columns, index / Columns].IsUnknownTile = true;
         }
 
+        UpdateAdjacentMineCount();
+    }
+
+    private void UpdateAdjacentMineCount()
+    {
         for (int x = 0; x < Columns; x++)
         {
             for (int y = 0; y < Rows; y++)
