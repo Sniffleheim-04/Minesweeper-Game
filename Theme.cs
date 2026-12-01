@@ -75,6 +75,7 @@ public static class Theme
     public static Texture2D wrongTexture;
     public static Texture2D unknownTile;
     public static Texture2D skillTileShieldImage;
+    public static Texture2D skillTileShieldImagePassive;
 
     public static Image icon;
 
@@ -102,6 +103,7 @@ public static class Theme
         wrongTexture = Raylib.LoadTexture("assets/images/wrong.png");
         unknownTile = Raylib.LoadTexture("assets/images/unknown_tile.png");
         skillTileShieldImage = Raylib.LoadTexture("assets/images/skill_shield.png");
+        skillTileShieldImagePassive = Raylib.LoadTexture("assets/images/skill_shield_passive.png");
 
         icon = Raylib.LoadImage("assets/images/mine.png");
     }

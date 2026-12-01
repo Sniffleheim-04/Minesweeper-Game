@@ -142,19 +142,43 @@ public sealed class Renderer
 
     private static void DrawSkillTilesRect(Board board, Layout layout, float elapsed, bool grabbing)
     {
-        DrawBevel(layout.SkillTilesRect, raised: false, thickness: 3, fill: Theme.Background);
+        // DrawBevel(layout.SkillTilesRect, raised: false, thickness: 3, fill: Theme.Background);
 
-        DrawSkillTile(layout.AbilityShield, board.Status, grabbing);
+        DrawSkillTile(layout.AbilityShield, CellSkill.Shield);
         DrawText(board.SkillShieldCount.ToString() + "/" + board.MaxShieldCount.ToString(), layout.AbilityShield, 15, Theme.Black);
-        DrawSkillTile(layout.AbilityDestroyTile, board.Status, grabbing);
-        DrawSkillTile(layout.AbilityRevealRandomTile, board.Status, grabbing);
+        DrawSkillTile(layout.AbilityDestroyTile, CellSkill.DestroyTile);
+        DrawSkillTile(layout.AbilityRevealRandomTile, CellSkill.RevealRandomMines);
     }
 
-    private static void DrawSkillTile(Rectangle r, GameStatus status, bool grabbing)
+    private static void DrawSkillTile(Rectangle r, CellSkill skill)
     {
         Vector2 mouse = Raylib.GetMousePosition();
         bool pressed = Raylib.CheckCollisionPointRec(mouse, r) && Raylib.IsMouseButtonDown(MouseButton.Left);
-        DrawBevel(r, raised: !pressed, thickness: 3, fill: Theme.Background); 
+        bool hover = Raylib.CheckCollisionPointRec(mouse, r);
+
+        Texture2D texture = skill switch
+        {
+            CellSkill.None => Theme.hiddenTexture,
+            CellSkill.Shield => Theme.skillTileShieldImage,
+            CellSkill.DestroyTile => Theme.faceDeadTexture,
+            CellSkill.RevealRandomMines => Theme.faceHappyTexture,
+            _ => Theme.hiddenTexture
+        };
+
+        // DrawBevel(r, raised: !pressed, thickness: 3, fill: Theme.Background); 
+        Raylib.DrawTexturePro(
+            texture,
+            new Rectangle(0, 0, texture.Width, texture.Height),
+            r,
+            Vector2.Zero,
+            0f,
+            Color.White
+        );
+
+        if (hover)
+        {
+            DrawHoverOverlay(r);
+        }
     }
 
     #endregion
@@ -204,8 +228,6 @@ public sealed class Renderer
 
     private static void DrawCell(Rectangle r, bool raised, Cell cell, Board board, Layout layout)
     {
-        // Texture2D texture = raised ? Theme.hoverTexture : Theme.hiddenTexture;
-
         Texture2D texture = cell.Skill switch
         {
             CellSkill.None => Theme.hiddenTexture,
