@@ -186,11 +186,11 @@ public sealed class Board
             }
         }
 
-        FloodReveal(x, y, cell);
+        FloodReveal(x, y);
     }
 
     /// <summary>Iterative flood fill (no recursion, so Expert boards can't overflow the stack).</summary>
-    private void FloodReveal(int startX, int startY, Cell c)
+    private void FloodReveal(int startX, int startY)
     {
         var stack = new Stack<(int X, int Y)>();
         stack.Push((startX, startY));
