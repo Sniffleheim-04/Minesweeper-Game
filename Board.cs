@@ -53,10 +53,12 @@ public sealed class Board
     public int FlagsPlaced { get; private set; }
     public int MinesRemaining => MineCount - FlagsPlaced;
     
+    
+    // SKILL TILES
     public bool SkillTilesCanBeSpawned = false;
 
     private int _skillShieldCount;
-    public int MaxShieldCount = 3;
+    public int MaxShieldCount = 1;
     public int SkillShieldCount
     {
         get => _skillShieldCount;
