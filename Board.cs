@@ -177,7 +177,7 @@ public sealed class Board
 
         if (cell.IsMine)
         {
-            if (SkillShieldCount > 0)
+            if (SkillShieldCount > 0) // SHIELD FUNCTIONALITY
             {
                 PlaySound(SFX.SKillTileShield);
                 SkillShieldCount--;
