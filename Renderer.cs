@@ -154,9 +154,7 @@ public sealed class Renderer
     {
         Vector2 mouse = Raylib.GetMousePosition();
         bool pressed = Raylib.CheckCollisionPointRec(mouse, r) && Raylib.IsMouseButtonDown(MouseButton.Left);
-        DrawBevel(r, raised: !pressed, thickness: 3, fill: Theme.Background);
-
-        
+        DrawBevel(r, raised: !pressed, thickness: 3, fill: Theme.Background); 
     }
 
     #endregion
@@ -211,7 +209,7 @@ public sealed class Renderer
         Texture2D texture = cell.Skill switch
         {
             CellSkill.None => Theme.hiddenTexture,
-            CellSkill.Shield => Theme.faceCoolTexture,
+            CellSkill.Shield => Theme.skillTileShieldImage,
             CellSkill.DestroyTile => Theme.faceDeadTexture,
             CellSkill.RevealRandomMines => Theme.faceHappyTexture,
             _ => Theme.hiddenTexture
