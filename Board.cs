@@ -21,9 +21,24 @@ public sealed class Board
         FloodReveal,
         MineExplode,
         Win,
-        SKillTileAppear,
-        SKillTileGet,
-        SKillTileShield
+        SkillTileAppear,
+        SkillTileGet,
+        SkillTileShield
+    }
+    
+    private SoundPriority _pendingSound = SoundPriority.None;
+    public enum SoundPriority
+    {
+        None = 0,
+        RevealCell = 1,
+        FlagPlace = 2,
+        FlagRemove = 3,
+        FloodReveal = 4,
+        MineExplode = 10,
+        Win = 11,
+        SkillTileAppear = 5,
+        SkillTileGet = 6,
+        SkillTileShield = 7
     }
 
     private readonly Random _rng;
@@ -65,6 +80,80 @@ public sealed class Board
 
     // ---------------------------------------------------------------- actions
 
+    private void RequestSound(SoundPriority priority)
+    {
+        if (priority > _pendingSound)
+            _pendingSound = priority;
+    }
+
+    private void PlayPendingSound()
+    {
+        switch (_pendingSound)
+        {
+            case SoundPriority.RevealCell:
+                PlaySound(SFX.RevealCell);
+                break;
+
+            case SoundPriority.FlagPlace:
+                PlaySound(SFX.FlagPlace);
+                break;
+
+            case SoundPriority.FlagRemove:
+                PlaySound(SFX.FlagRemove);
+                break;
+
+            case SoundPriority.FloodReveal:
+                PlaySound(SFX.FloodReveal);
+                break;
+
+            case SoundPriority.MineExplode:
+                PlaySound(SFX.MineExplode);
+                break;
+
+            case SoundPriority.Win:
+                PlaySound(SFX.Win);
+                break;
+
+            case SoundPriority.SkillTileAppear:
+                PlaySound(SFX.SkillTileAppear);
+                break;
+
+            case SoundPriority.SkillTileGet:
+                PlaySound(SFX.SkillTileGet);
+                break;
+
+            case SoundPriority.SkillTileShield:
+                PlaySound(SFX.SkillTileShield);
+                break;
+        }
+
+        _pendingSound = SoundPriority.None;
+    }
+
+    private void PlaySound(SFX sfx)
+    {
+        if (Raylib.IsSoundPlaying(sound))
+        {
+            Raylib.StopSound(sound);
+        }
+
+        sound = sfx switch
+        {
+            SFX.RevealCell => Theme.cellReveal,
+            SFX.FlagPlace => Theme.flagPlace,
+            SFX.FlagRemove => Theme.flagRemove,
+            SFX.FloodReveal => Theme.floodReveal,
+            SFX.MineExplode => Theme.mineExplode,
+            SFX.Win => Theme.win,
+            SFX.SkillTileAppear => Theme.skillTileAppear,
+            SFX.SkillTileGet => Theme.skillTileGet,
+            SFX.SkillTileShield => Theme.skillTileShield,
+            _ => Theme.cellReveal
+        };
+
+        Raylib.PlaySound(sound);
+    }
+
     /// <summary>Reveal a hidden cell. The very first reveal is always safe.</summary>
     public void Reveal(int x, int y)
     {
@@ -83,6 +172,7 @@ public sealed class Board
         InsertSkillTile(x, y);
         SkillTilesCanBeSpawned = true;
         UpdateAdjacentMineCount();
+        PlayPendingSound();
     }
 
     /// <summary>Toggle a flag on a hidden cell.</summary>
@@ -163,6 +253,7 @@ public sealed class Board
             InsertSkillTile(x, y);
             SkillTilesCanBeSpawned = true;
             UpdateAdjacentMineCount();
+            PlayPendingSound();
         }
     }
 
@@ -179,7 +270,7 @@ public sealed class Board
         {
             if (SkillShieldCount > 0) // SHIELD FUNCTIONALITY
             {
-                PlaySound(SFX.SKillTileShield);
+                RequestSound(SoundPriority.SkillTileShield);
                 SkillShieldCount--;
                 MineCount--;
                 cell.IsMine = false;
@@ -187,7 +278,7 @@ public sealed class Board
             } else
             {
                 cell.Exploded = true;
-                PlaySound(SFX.MineExplode);
+                RequestSound(SoundPriority.MineExplode);
                 Status = GameStatus.Lost;
                 Console.WriteLine("BOOOOM! YOU LOST!");
                 return;
@@ -239,11 +330,11 @@ public sealed class Board
 
         // Play the right sound
         if (skillCollected)
-            PlaySound(SFX.SKillTileGet);
+            RequestSound(SoundPriority.SkillTileGet);
         else if (floodSoundThreshold > 1)
-            PlaySound(SFX.FloodReveal);
+            RequestSound(SoundPriority.FloodReveal);
         else
-            PlaySound(SFX.RevealCell);
+            RequestSound(SoundPriority.RevealCell);
     }
 
     private void CheckWin()
@@ -252,7 +343,7 @@ public sealed class Board
         if (_revealedSafeCells != Columns * Rows - MineCount) return;
 
         Status = GameStatus.Won;
-        PlaySound(SFX.Win);
+        RequestSound(SoundPriority.Win);
 
         // Auto-flag all mines as the victory state.
         foreach (Cell cell in Cells)
@@ -367,29 +458,5 @@ public sealed class Board
             availableCells[targetCell].Skill = skill;
             Raylib.PlaySound(Theme.skillTileAppear); 
         }
-    }
-
-    private void PlaySound(SFX sfx)
-    {
-        if (Raylib.IsSoundPlaying(sound))
-        {
-            Raylib.StopSound(sound);
-        }
-
-        sound = sfx switch
-        {
-            SFX.RevealCell => Theme.cellReveal,
-            SFX.FlagPlace => Theme.flagPlace,
-            SFX.FlagRemove => Theme.flagRemove,
-            SFX.FloodReveal => Theme.floodReveal,
-            SFX.MineExplode => Theme.mineExplode,
-            SFX.Win => Theme.win,
-            SFX.SKillTileAppear => Theme.skillTileAppear,
-            SFX.SKillTileGet => Theme.skillTileGet,
-            SFX.SKillTileShield => Theme.skillTileShield,
-            _ => Theme.cellReveal
-        };
-
-        Raylib.PlaySound(sound);
     }
 }
