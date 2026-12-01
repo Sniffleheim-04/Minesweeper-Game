@@ -55,29 +55,6 @@ public sealed class Board
 
     // ---------------------------------------------------------------- actions
 
-    
-
-    /// <summary>Reveal a hidden cell. The very first reveal is always safe.</summary>
-    public void Reveal(int x, int y)
-    {
-        if (!InBounds(x, y) || Status is GameStatus.Won or GameStatus.Lost) return;
-        if (Cells[x, y].State != CellState.Hidden) return;   
-
-        if (Status == GameStatus.Ready)
-        {
-            PlaceMines(x, y);
-            Status = GameStatus.Playing;
-        }
-
-        RevealCell(x, y);
-        CheckWin();
-
-        InsertSkillTile(x, y);
-        SkillTilesCanBeSpawned = true;
-        UpdateAdjacentMineCount();
-        _soundManager.PlayPendingSound();
-    }
-
     /// <summary>Toggle a flag on a hidden cell.</summary>
     public void ToggleFlag(int x, int y)
     {
@@ -120,6 +97,27 @@ public sealed class Board
                 FlagsPlaced--;
                 break;
         }
+    }
+
+    /// <summary>Reveal a hidden cell. The very first reveal is always safe.</summary>
+    public void Reveal(int x, int y)
+    {
+        if (!InBounds(x, y) || Status is GameStatus.Won or GameStatus.Lost) return;
+        if (Cells[x, y].State != CellState.Hidden) return;   
+
+        if (Status == GameStatus.Ready)
+        {
+            PlaceMines(x, y);
+            Status = GameStatus.Playing;
+        }
+
+        RevealCell(x, y);
+        CheckWin();
+
+        InsertSkillTile(x, y);
+        SkillTilesCanBeSpawned = true;
+        UpdateAdjacentMineCount();
+        _soundManager.PlayPendingSound();
     }
 
     /// <summary>
