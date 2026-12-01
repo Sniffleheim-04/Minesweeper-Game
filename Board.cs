@@ -142,14 +142,23 @@ public sealed class Board
 
         if (flags != cell.AdjacentMines) return;
 
+        bool isChordSuccessful = false;
         foreach (var (nx, ny) in Neighbors(x, y))
+        {
             if (Cells[nx, ny].State == CellState.Hidden)
+            {
                 RevealCell(nx, ny);
+                isChordSuccessful = true;
+            }
+        }
 
         CheckWin();
 
-        InsertSkillTile(x, y);
-        SkillTilesCanBeSpawned = true;
+        if (isChordSuccessful)
+        {
+            InsertSkillTile(x, y);
+            SkillTilesCanBeSpawned = true;
+        }
     }
 
     // --------------------------------------------------------------- internals
