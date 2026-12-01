@@ -20,7 +20,7 @@ public sealed class Layout
     private const int ButtonWidth = 104;
     private const int ButtonHeight = 26;
     private const int ButtonGap = 6;
-    private const int SkillTileSize = 40;
+    private const int SkillTileSize = 48;
     private const int DisplayWidth = 84;
     private const int DisplayHeight = 40;
 
