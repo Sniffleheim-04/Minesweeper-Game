@@ -145,6 +145,7 @@ public sealed class Renderer
         DrawBevel(layout.SkillTilesRect, raised: false, thickness: 3, fill: Theme.Background);
 
         DrawSkillTile(layout.AbilityShield, board.Status, grabbing);
+        DrawText(board.SkillShieldCount.ToString() + "/" + board.MaxShieldCount.ToString(), layout.AbilityShield, 15, Theme.Black);
         DrawSkillTile(layout.AbilityDestroyTile, board.Status, grabbing);
         DrawSkillTile(layout.AbilityRevealRandomTile, board.Status, grabbing);
     }
@@ -384,6 +385,11 @@ public sealed class Renderer
     {
         int w = Raylib.MeasureText(text, size);
         Raylib.DrawText(text, (int)(r.X + (r.Width - w) / 2), (int)(r.Y + (r.Height - size) / 2), size, color);
+    }
+
+    private static void DrawText(string text, Rectangle r, int size, Color color)
+    {
+        Raylib.DrawText(text, (int) r.X + 5, (int) r.Y + 5, size, color);
     }
 
     /// <summary>Raylib culls triangles with the wrong winding, so draw both windings.</summary>

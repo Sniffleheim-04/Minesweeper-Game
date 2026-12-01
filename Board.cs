@@ -37,13 +37,15 @@ public sealed class Board
     public GameStatus Status { get; private set; } = GameStatus.Ready;
     public int FlagsPlaced { get; private set; }
     public int MinesRemaining => MineCount - FlagsPlaced;
+    
     public bool SkillTilesCanBeSpawned = false;
 
-    private int _shieldCount;
-    public int ShieldCount
+    private int _skillShieldCount;
+    public int MaxShieldCount = 3;
+    public int SkillShieldCount
     {
-        get => _shieldCount;
-        set => _shieldCount = Math.Clamp(value, 0, 3);
+        get => _skillShieldCount;
+        set => _skillShieldCount = Math.Clamp(value, 0, MaxShieldCount);
     }
 
     public Board(Difficulty difficulty, Random? rng = null)
@@ -94,7 +96,8 @@ public sealed class Board
                 cell.State = CellState.Flagged;
                 PlaySound(SFX.FlagPlace);
 
-                if (cell.Skill != CellSkill.None) // Moves the current housed skill of the cell to a random adjacent cell
+                // Moves the current housed skill of the cell to a random adjacent cell
+                if (cell.Skill != CellSkill.None) 
                 {
                     CellSkill currentSkill = cell.Skill;
                     cell.Skill = CellSkill.None;
@@ -198,6 +201,16 @@ public sealed class Board
             if (cell.State != CellState.Hidden || cell.IsMine) continue;
 
             CellSkill temp = cell.RevealCell(); // Returns the cell skill
+            
+            switch (temp)
+            {
+                case CellSkill.Shield:
+                    SkillShieldCount++;
+                    break;
+                default:
+                    break;
+            }
+            
             if (temp != CellSkill.None) skillCollected = true;
             if (cell.Skill != CellSkill.None) cell.Skill = CellSkill.None;
 
