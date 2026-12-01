@@ -13,18 +13,6 @@ public enum GameStatus
 /// <summary>Pure game logic: no rendering or input in here.</summary>
 public sealed class Board
 {
-    private enum SFX
-    {
-        RevealCell,
-        FlagPlace,
-        FlagRemove,
-        FloodReveal,
-        MineExplode,
-        Win,
-        SkillTileAppear,
-        SkillTileGet,
-        SkillTileShield
-    }
     
     private SoundPriority _pendingSound = SoundPriority.None;
     public enum SoundPriority
@@ -52,7 +40,7 @@ public sealed class Board
     public GameStatus Status { get; private set; } = GameStatus.Ready;
     public int FlagsPlaced { get; private set; }
     public int MinesRemaining => MineCount - FlagsPlaced;
-    
+
     
     // SKILL TILES
     public bool SkillTilesCanBeSpawned = false;
@@ -93,46 +81,46 @@ public sealed class Board
         switch (_pendingSound)
         {
             case SoundPriority.RevealCell:
-                PlaySound(SFX.RevealCell);
+                PlaySound(SoundPriority.RevealCell);
                 break;
 
             case SoundPriority.FlagPlace:
-                PlaySound(SFX.FlagPlace);
+                PlaySound(SoundPriority.FlagPlace);
                 break;
 
             case SoundPriority.FlagRemove:
-                PlaySound(SFX.FlagRemove);
+                PlaySound(SoundPriority.FlagRemove);
                 break;
 
             case SoundPriority.FloodReveal:
-                PlaySound(SFX.FloodReveal);
+                PlaySound(SoundPriority.FloodReveal);
                 break;
 
             case SoundPriority.MineExplode:
-                PlaySound(SFX.MineExplode);
+                PlaySound(SoundPriority.MineExplode);
                 break;
 
             case SoundPriority.Win:
-                PlaySound(SFX.Win);
+                PlaySound(SoundPriority.Win);
                 break;
 
             case SoundPriority.SkillTileAppear:
-                PlaySound(SFX.SkillTileAppear);
+                PlaySound(SoundPriority.SkillTileAppear);
                 break;
 
             case SoundPriority.SkillTileGet:
-                PlaySound(SFX.SkillTileGet);
+                PlaySound(SoundPriority.SkillTileGet);
                 break;
 
             case SoundPriority.SkillTileShield:
-                PlaySound(SFX.SkillTileShield);
+                PlaySound(SoundPriority.SkillTileShield);
                 break;
         }
 
         _pendingSound = SoundPriority.None;
     }
 
-    private void PlaySound(SFX sfx)
+    private void PlaySound(SoundPriority sfx)
     {
         if (Raylib.IsSoundPlaying(sound))
         {
@@ -141,15 +129,16 @@ public sealed class Board
 
         sound = sfx switch
         {
-            SFX.RevealCell => Theme.cellReveal,
-            SFX.FlagPlace => Theme.flagPlace,
-            SFX.FlagRemove => Theme.flagRemove,
-            SFX.FloodReveal => Theme.floodReveal,
-            SFX.MineExplode => Theme.mineExplode,
-            SFX.Win => Theme.win,
-            SFX.SkillTileAppear => Theme.skillTileAppear,
-            SFX.SkillTileGet => Theme.skillTileGet,
-            SFX.SkillTileShield => Theme.skillTileShield,
+            SoundPriority.RevealCell => Theme.cellReveal,
+            SoundPriority.FlagPlace => Theme.flagPlace,
+            SoundPriority.FlagRemove => Theme.flagRemove,
+            SoundPriority.FloodReveal => Theme.floodReveal,
+            SoundPriority.MineExplode => Theme.mineExplode,
+            SoundPriority.Win => Theme.win,
+            SoundPriority.SkillTileAppear => Theme.skillTileAppear,
+            SoundPriority.SkillTileGet => Theme.skillTileGet,
+            SoundPriority.SkillTileShield => Theme.skillTileShield,
+            SoundPriority.None => Theme.cellReveal,
             _ => Theme.cellReveal
         };
 
@@ -187,7 +176,7 @@ public sealed class Board
         {
             case CellState.Hidden:
                 cell.State = CellState.Flagged;
-                PlaySound(SFX.FlagPlace);
+                PlaySound(SoundPriority.FlagPlace);
 
                 // Moves the current housed skill of the cell to a random adjacent cell
                 if (cell.Skill != CellSkill.None) 
@@ -215,7 +204,7 @@ public sealed class Board
                 break;
             case CellState.Flagged:
                 cell.State = CellState.Hidden;
-                PlaySound(SFX.FlagRemove);
+                PlaySound(SoundPriority.FlagRemove);
                 FlagsPlaced--;
                 break;
         }
