@@ -208,7 +208,7 @@ public sealed class Board
                 MineCount--;
                 cell.IsMine = false;
                 UpdateAdjacentMineCount();
-                FloodReveal(x, y);
+                FloodRevealDestroy(x, y);
                 return;
                 
             } else

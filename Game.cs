@@ -107,7 +107,7 @@ public sealed class Game
             if (_board.Cells[x, y].State == CellState.Revealed)
                 _board.Chord(x, y);
             else
-                _board.DestroyTile(x, y);
+                _board.Reveal(x, y);
         }
         else if (Raylib.IsMouseButtonPressed(MouseButton.Right))
         {
