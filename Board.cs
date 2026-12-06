@@ -10,7 +10,7 @@ public enum GameStatus
     Lost
 }
 
-/// <summary>Pure game logic: no rendering or input in here.</summary>
+// Pure game logic: no rendering or input in here.
 public sealed class Board
 {
     private readonly Random _rng;
@@ -55,7 +55,7 @@ public sealed class Board
 
     // ---------------------------------------------------------------- actions
 
-    /// <summary>Toggle a flag on a hidden cell.</summary>
+    // Toggle flag on a hidden cell
     public void ToggleFlag(int x, int y)
     {
         if (!InBounds(x, y) || Status is GameStatus.Won or GameStatus.Lost) return;
@@ -99,7 +99,7 @@ public sealed class Board
         }
     }
 
-    /// <summary>Reveal a hidden cell. The very first reveal is always safe.</summary>
+    // Called when the user presses left mouse button on a hidden cell
     public void Reveal(int x, int y)
     {
         if (!InBounds(x, y) || Status is GameStatus.Won or GameStatus.Lost) return;
@@ -152,10 +152,8 @@ public sealed class Board
         _soundManager.PlayPendingSound();
     }
 
-    /// <summary>
-    /// "Chording": on a revealed number whose adjacent flag count matches the number,
-    /// reveal every remaining hidden neighbour at once.
-    /// </summary>
+    // Called when the user presses left mouse button on a revealed number whose adjacent flag count matches the number,
+    // reveal every remaining hidden neighbour at once.
     public void Chord(int x, int y)
     {
         if (!InBounds(x, y) || Status != GameStatus.Playing) return;
@@ -224,7 +222,7 @@ public sealed class Board
         FloodReveal(x, y);
     }
 
-    /// <summary>Iterative flood fill (no recursion, so Expert boards can't overflow the stack).</summary>
+    // Iterative flood fill (no recursion, so Expert boards can't overflow the stack)
     private void FloodReveal(int startX, int startY)
     {
         var stack = new Stack<(int X, int Y)>();
