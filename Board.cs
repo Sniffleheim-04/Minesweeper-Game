@@ -140,6 +140,9 @@ public sealed class Board
             UpdateAdjacentMineCount();
         }
 
+        if (Status != GameStatus.Playing) return;
+        if (cell.State != CellState.Hidden) return;
+
         FloodRevealDestroy(x, y);
         CheckWin();
 
@@ -279,19 +282,24 @@ public sealed class Board
         int floodSoundThreshold = 0;
         bool skillCollected = false;
         bool firstIter = true;
-        Console.WriteLine($"\n");
+        
         while (stack.Count > 0)
         {
             var (x, y) = stack.Pop();
             if (cellTraversed.Contains((x, y))) continue;
-            Console.WriteLine($"{x}, {y} popped");
             cellTraversed.Add((x, y));
 
             Cell cell = Cells[x, y];
             if (cell.IsMine) continue;
 
+            if (cell.State != CellState.Revealed)
+            {
+                _revealedSafeCells++;
+                floodSoundThreshold++;
+            }
+
             CellSkill temp = cell.RevealCell(); // Returns the cell skill
-            
+
             switch (temp)
             {
                 case CellSkill.Shield:
@@ -304,8 +312,7 @@ public sealed class Board
             if (temp != CellSkill.None) skillCollected = true;
             if (cell.Skill != CellSkill.None) cell.Skill = CellSkill.None;
 
-            _revealedSafeCells++;
-            floodSoundThreshold++;
+            
 
             if (cell.AdjacentMines != 0 && !firstIter) continue;
             firstIter = false;
@@ -327,6 +334,8 @@ public sealed class Board
     private void CheckWin()
     {
         if (Status != GameStatus.Playing) return;
+
+        Console.WriteLine($"{_revealedSafeCells} == {Columns * Rows - MineCount}");
         if (_revealedSafeCells != Columns * Rows - MineCount) return;
 
         Status = GameStatus.Won;
