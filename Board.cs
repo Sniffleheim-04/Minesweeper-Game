@@ -120,6 +120,35 @@ public sealed class Board
         _soundManager.PlayPendingSound();
     }
 
+    public void DestroyTile(int x, int y)
+    {
+        if (!InBounds(x, y) || Status is GameStatus.Won or GameStatus.Lost) return;
+        if (Cells[x, y].State != CellState.Hidden) return;   
+        Cell cell = Cells[x, y];
+        if (Status == GameStatus.Ready)
+        {
+            PlaceMines(x, y);
+            Status = GameStatus.Playing;
+        }
+
+        if (cell.IsMine)
+        {
+            _soundManager.RequestSound(SoundPriority.SkillTileShield);
+            SkillShieldCount--;
+            MineCount--;
+            cell.IsMine = false;
+            UpdateAdjacentMineCount();
+        }
+
+        FloodRevealDestroy(x, y);
+        CheckWin();
+
+        InsertSkillTile(x, y);
+        SkillTilesCanBeSpawned = true;
+        UpdateAdjacentMineCount();
+        _soundManager.PlayPendingSound();
+    }
+
     /// <summary>
     /// "Chording": on a revealed number whose adjacent flag count matches the number,
     /// reveal every remaining hidden neighbour at once.
@@ -228,6 +257,60 @@ public sealed class Board
 
             foreach (var (nx, ny) in Neighbors(x, y))
                 if (Cells[nx, ny].State == CellState.Hidden)
+                    stack.Push((nx, ny));
+
+        }
+
+        // Play the right sound
+        if (skillCollected)
+            _soundManager.RequestSound(SoundPriority.SkillTileGet);
+        else if (floodSoundThreshold > 1)
+            _soundManager.RequestSound(SoundPriority.FloodReveal);
+        else
+            _soundManager.RequestSound(SoundPriority.RevealCell);
+    }
+
+    private void FloodRevealDestroy(int startX, int startY)
+    {
+        var stack = new Stack<(int X, int Y)>();
+        stack.Push((startX, startY));
+        var cellTraversed = new List<(int X, int Y)>();
+
+        int floodSoundThreshold = 0;
+        bool skillCollected = false;
+        bool firstIter = true;
+        Console.WriteLine($"\n");
+        while (stack.Count > 0)
+        {
+            var (x, y) = stack.Pop();
+            if (cellTraversed.Contains((x, y))) continue;
+            Console.WriteLine($"{x}, {y} popped");
+            cellTraversed.Add((x, y));
+
+            Cell cell = Cells[x, y];
+            if (cell.IsMine) continue;
+
+            CellSkill temp = cell.RevealCell(); // Returns the cell skill
+            
+            switch (temp)
+            {
+                case CellSkill.Shield:
+                    SkillShieldCount++;
+                    break;
+                default:
+                    break;
+            }
+            
+            if (temp != CellSkill.None) skillCollected = true;
+            if (cell.Skill != CellSkill.None) cell.Skill = CellSkill.None;
+
+            _revealedSafeCells++;
+            floodSoundThreshold++;
+
+            if (cell.AdjacentMines != 0 && !firstIter) continue;
+            firstIter = false;
+            foreach (var (nx, ny) in Neighbors(x, y))
+                if (Cells[nx, ny].State == CellState.Hidden || Cells[nx, ny].State == CellState.Revealed)
                     stack.Push((nx, ny));
 
         }
