@@ -78,6 +78,7 @@ public sealed class Renderer
     private static void DrawMasterVolume(Rectangle r)
     {
         float masterVolume = Raylib.GetMasterVolume();
+        bool hover = Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), r);
 
         switch (masterVolume)
         {
@@ -102,6 +103,11 @@ public sealed class Renderer
                     Color.White
                 );
                 break;
+        }
+
+        if (hover)
+        {
+            DrawHoverOverlay(r);
         }
     }
 
