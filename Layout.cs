@@ -30,7 +30,7 @@ public sealed class Layout
     public Rectangle ToolbarRect { get; }
     public Rectangle HeaderRect { get; }
     public Rectangle SkillTilesRect { get; }
-    public Rectangle FaceButton { get; }
+    public Rectangle MasterVolume { get; }
     public Rectangle AbilityShield { get; }
     public Rectangle AbilityDestroyTile { get; }
     public Rectangle AbilityRevealRandomTile { get; }
@@ -59,7 +59,7 @@ public sealed class Layout
         FooterRect = new Rectangle(Padding, gridY + gridH + Padding / 2, WindowWidth - Padding * 2, FooterHeight);
         WindowHeight = (int)(FooterRect.Y + FooterRect.Height) + Padding / 2;
 
-        FaceButton = new Rectangle(
+        MasterVolume = new Rectangle(
             HeaderRect.X + HeaderRect.Width / 2 - SkillTileSize / 2,
             HeaderRect.Y + (HeaderHeight - SkillTileSize) / 2,
             SkillTileSize, SkillTileSize);

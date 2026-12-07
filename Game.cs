@@ -75,7 +75,7 @@ public sealed class Game
         if (Raylib.IsMouseButtonPressed(MouseButton.Left))
         {
             // Smiley button
-            if (Raylib.CheckCollisionPointRec(mouse, _layout.FaceButton))
+            if (Raylib.CheckCollisionPointRec(mouse, _layout.MasterVolume))
             {
                 float masterVolume = Raylib.GetMasterVolume();
                 switch (masterVolume)

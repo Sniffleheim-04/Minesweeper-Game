@@ -55,3 +55,5 @@ C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\skill_
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\skill_tile_shield.wav
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\skill_shield.png
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\skill_shield_passive.png
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\master_volume_off.png
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\master_volume_on.png

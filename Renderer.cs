@@ -62,7 +62,7 @@ public sealed class Renderer
         DrawCounter(layout.MineCounter, board.MinesRemaining);
         DrawCounter(layout.TimerRect, Math.Min(999, (int)elapsed));
 
-        DrawFace(layout.FaceButton, board.Status, grabbing);
+        DrawMasterVolume(layout.MasterVolume);
     }
 
     private static void DrawCounter(Rectangle r, int value)
@@ -75,25 +75,15 @@ public sealed class Renderer
         DrawCenteredText(text, r, 32, Theme.DisplayText);
     }
 
-    private static void DrawFace(Rectangle r, GameStatus status, bool grabbing)
+    private static void DrawMasterVolume(Rectangle r)
     {
-        Vector2 mouse = Raylib.GetMousePosition();
-        bool pressed = Raylib.CheckCollisionPointRec(mouse, r) && Raylib.IsMouseButtonDown(MouseButton.Left);
-        DrawBevel(r, raised: !pressed, thickness: 3, fill: Theme.Background);
+        float masterVolume = Raylib.GetMasterVolume();
 
-        float cx = r.X + r.Width / 2;
-        float cy = r.Y + r.Height / 2;
-        Vector2 center = new(cx, cy);
-
-        Raylib.DrawCircleV(center, 14, Theme.Yellow);
-        Raylib.DrawCircleLines((int)cx, (int)cy, 14, Theme.Black);
-
-        switch (status)
+        switch (masterVolume)
         {
-            case GameStatus.Lost:
-                // X eyes + frown
+            case 0.0f:
                 Raylib.DrawTexturePro(
-                    Theme.faceDeadTexture,
+                    Theme.masterVolumeOff,
                     new Rectangle(0, 0, Theme.faceDeadTexture.Width, Theme.faceDeadTexture.Height),
                     r,
                     Vector2.Zero,
@@ -102,36 +92,15 @@ public sealed class Renderer
                 );
                 break;
 
-            case GameStatus.Won:
+            case 1.0f:
                 Raylib.DrawTexturePro(
-                    Theme.faceCoolTexture,
+                    Theme.masterVolumeOn,
                     new Rectangle(0, 0, Theme.faceCoolTexture.Width, Theme.faceCoolTexture.Height),
                     r,
                     Vector2.Zero,
                     0f,
                     Color.White
                 );
-                break;
-
-            default:
-                if (grabbing)
-                    Raylib.DrawTexturePro(
-                        Theme.faceWowTexture,
-                        new Rectangle(0, 0, Theme.faceWowTexture.Width, Theme.faceWowTexture.Height),
-                        r,
-                        Vector2.Zero,
-                        0f,
-                        Color.White
-                    );
-                else
-                    Raylib.DrawTexturePro(
-                        Theme.faceHappyTexture,
-                        new Rectangle(0, 0, Theme.faceHappyTexture.Width, Theme.faceHappyTexture.Height),
-                        r,
-                        Vector2.Zero,
-                        0f,
-                        Color.White
-                    );
                 break;
         }
     }
