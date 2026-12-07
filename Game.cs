@@ -77,7 +77,16 @@ public sealed class Game
             // Smiley button
             if (Raylib.CheckCollisionPointRec(mouse, _layout.FaceButton))
             {
-                NewGame();
+                float masterVolume = Raylib.GetMasterVolume();
+                switch (masterVolume)
+                {
+                    case 0.0f:
+                        Raylib.SetMasterVolume(1.0f);
+                        break;
+                    case 1.0f:
+                        Raylib.SetMasterVolume(0.0f);
+                        break;
+                }
                 return;
             }
 

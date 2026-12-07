@@ -18,7 +18,7 @@ public enum SoundPriority
 
 public class SoundManager
 {
-    private Sound sound;
+    private Sound _sound;
     private SoundPriority _pendingSound = SoundPriority.None;
 
     public void RequestSound(SoundPriority priority)
@@ -73,12 +73,12 @@ public class SoundManager
 
     public void PlaySound(SoundPriority sfx)
     {
-        if (Raylib.IsSoundPlaying(sound))
+        if (Raylib.IsSoundPlaying(_sound))
         {
-            Raylib.StopSound(sound);
+            Raylib.StopSound(_sound);
         }
 
-        sound = sfx switch
+        _sound = sfx switch
         {
             SoundPriority.RevealCell => Theme.cellReveal,
             SoundPriority.FlagPlace => Theme.flagPlace,
@@ -93,6 +93,6 @@ public class SoundManager
             _ => Theme.cellReveal
         };
 
-        Raylib.PlaySound(sound);
+        Raylib.PlaySound(_sound);
     }
 }
