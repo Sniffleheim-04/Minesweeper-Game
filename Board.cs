@@ -421,10 +421,9 @@ public sealed class Board
     public void InsertSkillTile(int startX, int startY)
     {
         int chance = (int) _rng.NextInt64(0, 100);
-        if (Status != GameStatus.Playing) return;
-        if (Status == GameStatus.Won || Status == GameStatus.Lost) return;
+        if (Status != GameStatus.Playing || Status == GameStatus.Won || Status == GameStatus.Lost) return;
         if (!SkillTilesCanBeSpawned) return;
-        if (chance <= 0) return;
+        if (chance <= 80) return;
 
         List<Cell> availableCells = new List<Cell>();
         int maxSkillTiles = 5;
