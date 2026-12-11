@@ -75,6 +75,7 @@ public static class Theme
     public static Texture2D wrongTexture;
     public static Texture2D unknownTile;
     public static Texture2D skillTileShieldImage;
+    public static Texture2D skillTileShieldOn;
     public static Texture2D skillTileShieldImagePassive;
     public static Texture2D skillTileDestroyTile;
     public static Texture2D skillTileDestroyTileOn;
@@ -112,6 +113,7 @@ public static class Theme
         masterVolumeOn = Raylib.LoadTexture("assets/images/master_volume_on.png");
         masterVolumeOff = Raylib.LoadTexture("assets/images/master_volume_off.png");
         skillTileShieldImage = Raylib.LoadTexture("assets/images/skill_shield.png");
+        skillTileShieldOn = Raylib.LoadTexture("assets/images/skill_shield_on.png");
         skillTileShieldImagePassive = Raylib.LoadTexture("assets/images/skill_shield_passive.png");
         skillTileDestroyTile = Raylib.LoadTexture("assets/images/skill_destroy_tile.png");
         skillTileDestroyTileOn = Raylib.LoadTexture("assets/images/skill_destroy_tile_on.png");

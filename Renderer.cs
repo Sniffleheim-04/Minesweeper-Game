@@ -134,7 +134,7 @@ public sealed class Renderer
         Texture2D texture = skill switch
         {
             CellSkill.None => Theme.hiddenTexture,
-            CellSkill.Shield => Theme.skillTileShieldImage,
+            CellSkill.Shield => Theme.skillTileShieldOn,
             CellSkill.DestroyTile => Theme.skillTileDestroyTileOff,
             CellSkill.RevealRandomMines => Theme.skillTileRevealMinesOn,
             _ => Theme.hiddenTexture
