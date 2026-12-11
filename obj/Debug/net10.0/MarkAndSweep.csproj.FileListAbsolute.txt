@@ -57,3 +57,6 @@ C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\skill
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\skill_shield_passive.png
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\master_volume_off.png
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\master_volume_on.png
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\skill_destroy_tile.png
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\skill_destroy_tile_off.png
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\skill_destroy_tile_on.png
