@@ -135,7 +135,7 @@ public sealed class Renderer
         {
             CellSkill.None => Theme.hiddenTexture,
             CellSkill.Shield => Theme.skillTileShieldImage,
-            CellSkill.DestroyTile => Theme.skillTileDestroyTileOn,
+            CellSkill.DestroyTile => Theme.skillTileDestroyTileOff,
             CellSkill.RevealRandomMines => Theme.faceHappyTexture,
             _ => Theme.hiddenTexture
         };
