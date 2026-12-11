@@ -136,7 +136,7 @@ public sealed class Renderer
             CellSkill.None => Theme.hiddenTexture,
             CellSkill.Shield => Theme.skillTileShieldImage,
             CellSkill.DestroyTile => Theme.skillTileDestroyTileOff,
-            CellSkill.RevealRandomMines => Theme.faceHappyTexture,
+            CellSkill.RevealRandomMines => Theme.skillTileRevealMinesOn,
             _ => Theme.hiddenTexture
         };
 
@@ -208,7 +208,7 @@ public sealed class Renderer
             CellSkill.None => Theme.hiddenTexture,
             CellSkill.Shield => Theme.skillTileShieldImage,
             CellSkill.DestroyTile => Theme.skillTileDestroyTile,
-            CellSkill.RevealRandomMines => Theme.faceHappyTexture,
+            CellSkill.RevealRandomMines => Theme.skillTileRevealMines,
             _ => Theme.hiddenTexture
         };
 
