@@ -1,6 +1,12 @@
 namespace MarkAndSweep;
 
-/// <summary>Board size and mine count for a difficulty level.</summary>
+/// <summary>
+/// Board size and mine count for a difficulty level.
+/// </summary>
+/// <param name="Name"></param>
+/// <param name="Columns"></param>
+/// <param name="Rows"></param>
+/// <param name="Mines"></param>
 public sealed record Difficulty(string Name, int Columns, int Rows, int Mines)
 {
     public static readonly Difficulty Beginner = new("Beginner", 9, 9, 10);

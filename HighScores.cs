@@ -2,7 +2,9 @@ using System.Globalization;
 
 namespace MarkAndSweep;
 
-/// <summary>Stores the best completion time per difficulty in a small text file.</summary>
+/// <summary>
+/// Stores the best completion time per difficulty in a small text file.
+/// </summary>
 public sealed class HighScores
 {
     private readonly string _path;
