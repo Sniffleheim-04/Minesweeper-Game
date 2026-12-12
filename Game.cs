@@ -6,7 +6,8 @@ namespace MarkAndSweep;
 public enum ActionState
 {
     Reveal,
-    Destroy
+    Destroy,
+    RevealRandomMines
 }
 
 public enum ActionTrigger
@@ -64,6 +65,7 @@ public sealed class Game
 
     private void Update()
     {
+        Console.WriteLine(ActionState.ToString());
         HandleKeyboard();
         HandleMouse();
         UpdateTimer();
@@ -106,16 +108,14 @@ public sealed class Game
 
             if (Raylib.CheckCollisionPointRec(mouse, _layout.AbilityDestroyTile))
             {
-                if (_board.DestroyTileCount > 0)
-                    switch (ActionState)
-                    {
-                        case ActionState.Reveal:
-                            ActionState = ActionState.Destroy;
-                            break;
-                        case ActionState.Destroy:
-                            ActionState = ActionState.Reveal;
-                            break;
-                    }
+                //if (_board.DestroyTileCount > 0)
+                    StateMachine(ActionState, ActionTrigger.AbilityDestroyTile);
+                return;
+            }
+
+            if (Raylib.CheckCollisionPointRec(mouse, _layout.AbilityRevealRandomTile))
+            {
+                StateMachine(ActionState, ActionTrigger.AbilityRevealRandomTile);
                 return;
             }
 
@@ -152,6 +152,9 @@ public sealed class Game
                     break;
                 case ActionState.Destroy:
                     _board.DestroyTile(x, y);
+                    break;
+                case ActionState.RevealRandomMines:
+                    Console.WriteLine("REVEAL MINES");
                     break;
                 default:
                     // Clicking an already-revealed number chords; clicking a hidden cell reveals it.
@@ -234,5 +237,23 @@ public sealed class Game
         _layout = new Layout(difficulty);
         Raylib.SetWindowSize(_layout.WindowWidth, _layout.WindowHeight);
         NewGame();
+    }
+
+    private static void StateMachine(ActionState currentState, ActionTrigger trigger)
+    {
+        ActionState = (currentState, trigger) switch
+        {
+            (ActionState.Reveal, ActionTrigger.AbilityDestroyTile) => ActionState.Destroy,
+            (ActionState.Reveal, ActionTrigger.AbilityRevealRandomTile) => ActionState.RevealRandomMines,
+            
+            (ActionState.Destroy, ActionTrigger.AbilityDestroyTile) => ActionState.Reveal,
+            (ActionState.RevealRandomMines, ActionTrigger.AbilityRevealRandomTile) => ActionState.Reveal,
+            
+            (ActionState.Destroy, ActionTrigger.AbilityRevealRandomTile) => ActionState.RevealRandomMines,
+            (ActionState.RevealRandomMines, ActionTrigger.AbilityDestroyTile) => ActionState.Destroy,
+
+            _ => currentState,
+        };
+
     }
 }

@@ -45,6 +45,14 @@ public sealed class Board
         set => _skillDestroyTileCount = Math.Clamp(value, 0, MaxShieldCount);
     }
 
+    private int _skillRevealMinesCount;
+    public int MaxRevealMinesCount = 3;
+    public int RevealMinesCount
+    {
+        get => _skillRevealMinesCount;
+        set => _skillRevealMinesCount = Math.Clamp(value, 0, MaxRevealMinesCount);
+    }
+
     public Board(Difficulty difficulty, Random? rng = null)
     {
         Columns = difficulty.Columns;
@@ -154,7 +162,7 @@ public sealed class Board
         FloodRevealDestroy(x, y);
         CheckWin();
 
-        if (DestroyTileCount <= 0) Game.ActionState = ActionState.Reveal;
+        
 
         InsertSkillTile(x, y);
         SkillTilesCanBeSpawned = true;
@@ -255,6 +263,9 @@ public sealed class Board
                     SkillShieldCount++;
                     break;
                 case CellSkill.DestroyTile:
+                    DestroyTileCount++;
+                    break;
+                case CellSkill.RevealRandomMines:
                     DestroyTileCount++;
                     break;
                 default:

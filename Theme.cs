@@ -82,6 +82,7 @@ public static class Theme
     public static Texture2D skillTileDestroyTileOff;
     public static Texture2D skillTileRevealMines;
     public static Texture2D skillTileRevealMinesOn;
+    public static Texture2D skillTileRevealMinesOff;
     public static Texture2D masterVolumeOn;
     public static Texture2D masterVolumeOff;
 
@@ -120,6 +121,7 @@ public static class Theme
         skillTileDestroyTileOff = Raylib.LoadTexture("assets/images/skill_destroy_tile_off.png");
         skillTileRevealMines = Raylib.LoadTexture("assets/images/skill_reveal_mines.png");
         skillTileRevealMinesOn = Raylib.LoadTexture("assets/images/skill_reveal_mines_on.png");
+        skillTileRevealMinesOff = Raylib.LoadTexture("assets/images/skill_reveal_mines_off.png");
 
         icon = Raylib.LoadImage("assets/images/mine.png");
     }

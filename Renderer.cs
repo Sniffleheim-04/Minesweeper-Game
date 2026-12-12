@@ -122,7 +122,9 @@ public sealed class Renderer
         DrawAbilityDestroyMine(layout.AbilityDestroyTile);
         DrawText(board.DestroyTileCount.ToString() + "/" + board.MaxDestroyTileCount.ToString(), layout.AbilityDestroyTile, 15, Theme.Black);
 
-        DrawSkillTile(layout.AbilityRevealRandomTile, CellSkill.RevealRandomMines);
+        DrawAbilityRevealMines(layout.AbilityRevealRandomTile);
+        DrawText(board.RevealMinesCount.ToString() + "/" + board.MaxRevealMinesCount.ToString(), layout.AbilityRevealRandomTile, 15, Theme.Black);
+
     }
 
     private static void DrawSkillTile(Rectangle r, CellSkill skill)
@@ -162,12 +164,36 @@ public sealed class Renderer
 
         Texture2D texture = Game.ActionState switch
         {
-            ActionState.Reveal => Theme.skillTileDestroyTileOff,
             ActionState.Destroy => Theme.skillTileDestroyTileOn,
-            _ => Theme.hiddenTexture
+            _ => Theme.skillTileDestroyTileOff
         };
 
-        // DrawBevel(r, raised: !pressed, thickness: 3, fill: Theme.Background); 
+        Raylib.DrawTexturePro(
+            texture,
+            new Rectangle(0, 0, texture.Width, texture.Height),
+            r,
+            Vector2.Zero,
+            0f,
+            Color.White
+        );
+
+        if (hover)
+        {
+            DrawHoverOverlay(r);
+        }
+    }
+
+    private static void DrawAbilityRevealMines(Rectangle r)
+    {
+        Vector2 mouse = Raylib.GetMousePosition();
+        bool hover = Raylib.CheckCollisionPointRec(mouse, r);
+
+        Texture2D texture = Game.ActionState switch
+        {
+            ActionState.RevealRandomMines    => Theme.skillTileRevealMinesOn,
+            _ => Theme.skillTileRevealMinesOff
+        };
+
         Raylib.DrawTexturePro(
             texture,
             new Rectangle(0, 0, texture.Width, texture.Height),
