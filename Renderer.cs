@@ -120,6 +120,8 @@ public sealed class Renderer
         DrawSkillTile(layout.AbilityShield, CellSkill.Shield);
         DrawText(board.SkillShieldCount.ToString() + "/" + board.MaxShieldCount.ToString(), layout.AbilityShield, 15, Theme.Black);
         DrawAbilityDestroyMine(layout.AbilityDestroyTile);
+        DrawText(board.DestroyTileCount.ToString() + "/" + board.MaxDestroyTileCount.ToString(), layout.AbilityDestroyTile, 15, Theme.Black);
+
         DrawSkillTile(layout.AbilityRevealRandomTile, CellSkill.RevealRandomMines);
     }
 

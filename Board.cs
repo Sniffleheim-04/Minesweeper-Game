@@ -37,6 +37,14 @@ public sealed class Board
         set => _skillShieldCount = Math.Clamp(value, 0, MaxShieldCount);
     }
 
+    private int _skillDestroyTileCount;
+    public int MaxDestroyTileCount = 3;
+    public int DestroyTileCount
+    {
+        get => _skillDestroyTileCount;
+        set => _skillDestroyTileCount = Math.Clamp(value, 0, MaxShieldCount);
+    }
+
     public Board(Difficulty difficulty, Random? rng = null)
     {
         Columns = difficulty.Columns;
@@ -131,10 +139,10 @@ public sealed class Board
             Status = GameStatus.Playing;
         }
 
+        DestroyTileCount--;
         if (cell.IsMine)
         {
             _soundManager.RequestSound(SoundPriority.SkillTileShield);
-            SkillShieldCount--;
             MineCount--;
             cell.IsMine = false;
             UpdateAdjacentMineCount();
@@ -145,6 +153,8 @@ public sealed class Board
 
         FloodRevealDestroy(x, y);
         CheckWin();
+
+        if (DestroyTileCount <= 0) Game.ActionState = ActionState.Reveal;
 
         InsertSkillTile(x, y);
         SkillTilesCanBeSpawned = true;
@@ -243,6 +253,9 @@ public sealed class Board
             {
                 case CellSkill.Shield:
                     SkillShieldCount++;
+                    break;
+                case CellSkill.DestroyTile:
+                    DestroyTileCount++;
                     break;
                 default:
                     break;

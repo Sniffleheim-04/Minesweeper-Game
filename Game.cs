@@ -29,7 +29,7 @@ public sealed class Game
     private float _elapsed;
     private bool _resultHandled;
     private bool _newBest;
-    public static ActionState ActionState { get; private set; } = ActionState.Reveal;
+    public static ActionState ActionState { get; set; } = ActionState.Reveal;
 
     public Game()
     {
@@ -106,15 +106,16 @@ public sealed class Game
 
             if (Raylib.CheckCollisionPointRec(mouse, _layout.AbilityDestroyTile))
             {
-                switch (ActionState)
-                {
-                    case ActionState.Reveal:
-                        ActionState = ActionState.Destroy;
-                        break;
-                    case ActionState.Destroy:
-                        ActionState = ActionState.Reveal;
-                        break;
-                }
+                if (_board.DestroyTileCount > 0)
+                    switch (ActionState)
+                    {
+                        case ActionState.Reveal:
+                            ActionState = ActionState.Destroy;
+                            break;
+                        case ActionState.Destroy:
+                            ActionState = ActionState.Reveal;
+                            break;
+                    }
                 return;
             }
 
