@@ -266,7 +266,7 @@ public sealed class Board
                     DestroyTileCount++;
                     break;
                 case CellSkill.RevealRandomMines:
-                    DestroyTileCount++;
+                    RevealMinesCount++;
                     break;
                 default:
                     break;
@@ -327,6 +327,12 @@ public sealed class Board
                 case CellSkill.Shield:
                     SkillShieldCount++;
                     break;
+                case CellSkill.DestroyTile:
+                    DestroyTileCount++;
+                    break;
+                case CellSkill.RevealRandomMines:
+                    RevealMinesCount++;
+                    break;
                 default:
                     break;
             }
@@ -348,6 +354,43 @@ public sealed class Board
         if (skillCollected)
             _soundManager.RequestSound(SoundPriority.SkillTileGet);
         else if (floodSoundThreshold > 1)
+            _soundManager.RequestSound(SoundPriority.FloodReveal);
+        else
+            _soundManager.RequestSound(SoundPriority.RevealCell);
+    }
+
+    public void FloodRevealMines(int startX, int startY)
+    {
+        if (!InBounds(startX, startY) || Status is GameStatus.Won or GameStatus.Lost) return;
+        if (Cells[startX, startY].State != CellState.Hidden) return;
+
+        RevealMinesCount--;
+        var stack = new Stack<(int X, int Y)>();
+        stack.Push((startX, startY));
+
+        int floodSoundThreshold = 0;
+
+        while (stack.Count > 0)
+        {
+            var (x, y) = stack.Pop();
+            Cell cell = Cells[x, y];
+            
+            if (!cell.IsMine) continue;
+
+            cell.State = CellState.Flagged;
+            FlagsPlaced++;
+            
+
+            floodSoundThreshold++;
+
+            foreach (var (nx, ny) in Neighbors(x, y))
+                if (Cells[nx, ny].State != CellState.Flagged && Cells[nx, ny].IsMine)
+                    stack.Push((nx, ny));
+
+        }
+
+        // Play the right sound
+        if (floodSoundThreshold > 1)
             _soundManager.RequestSound(SoundPriority.FloodReveal);
         else
             _soundManager.RequestSound(SoundPriority.RevealCell);
@@ -447,7 +490,7 @@ public sealed class Board
         int chance = (int) _rng.NextInt64(0, 100);
         if (Status != GameStatus.Playing || Status == GameStatus.Won || Status == GameStatus.Lost) return;
         if (!SkillTilesCanBeSpawned) return;
-        if (chance <= 80) return;
+        if (chance <= 0) return;
 
         List<Cell> availableCells = new List<Cell>();
         int maxSkillTiles = 5;

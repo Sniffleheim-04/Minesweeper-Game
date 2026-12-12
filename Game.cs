@@ -107,14 +107,15 @@ public sealed class Game
 
             if (Raylib.CheckCollisionPointRec(mouse, _layout.AbilityDestroyTile))
             {
-                //if (_board.DestroyTileCount > 0)
+                if (_board.DestroyTileCount > 0)
                     StateMachine(ActionState, ActionTrigger.AbilityDestroyTile);
                 return;
             }
 
             if (Raylib.CheckCollisionPointRec(mouse, _layout.AbilityRevealRandomTile))
             {
-                StateMachine(ActionState, ActionTrigger.AbilityRevealRandomTile);
+                if (_board.RevealMinesCount > 0)
+                    StateMachine(ActionState, ActionTrigger.AbilityRevealRandomTile);
                 return;
             }
 
@@ -149,12 +150,17 @@ public sealed class Game
                     else
                         _board.Reveal(x, y);
                     break;
+
                 case ActionState.Destroy:
                     _board.DestroyTile(x, y);
+                    CheckAbilityCount(_board.DestroyTileCount);
                     break;
+
                 case ActionState.RevealRandomMines:
-                    Console.WriteLine("REVEAL MINES");
+                    _board.FloodRevealMines(x, y);
+                    CheckAbilityCount(_board.RevealMinesCount);
                     break;
+
                 default:
                     // Clicking an already-revealed number chords; clicking a hidden cell reveals it.
                     if (_board.Cells[x, y].State == CellState.Revealed)
@@ -171,6 +177,14 @@ public sealed class Game
         else if (Raylib.IsMouseButtonPressed(MouseButton.Middle))
         {
             _board.Chord(x, y);
+        }
+    }
+
+    private void CheckAbilityCount(int count)
+    {
+        if (count <= 0)
+        {
+            ActionState = ActionState.Reveal;
         }
     }
 
@@ -238,7 +252,7 @@ public sealed class Game
         NewGame();
     }
 
-    private static void StateMachine(ActionState currentState, ActionTrigger trigger)
+    public static void StateMachine(ActionState currentState, ActionTrigger trigger)
     {
         ActionState = (currentState, trigger) switch
         {
