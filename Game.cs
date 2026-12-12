@@ -3,6 +3,19 @@ using Raylib_cs;
 
 namespace MarkAndSweep;
 
+public enum ActionState
+{
+    Reveal,
+    Destroy
+}
+
+public enum ActionTrigger
+{
+    AbilityDestroyTile,
+    AbilityRevealRandomTile,
+    AbilityShield
+}
+
 /// <summary>Owns the window, the game loop, input handling and the timer.</summary>
 public sealed class Game
 {
@@ -16,6 +29,7 @@ public sealed class Game
     private float _elapsed;
     private bool _resultHandled;
     private bool _newBest;
+    public static ActionState ActionState { get; private set; } = ActionState.Reveal;
 
     public Game()
     {
@@ -90,6 +104,20 @@ public sealed class Game
                 return;
             }
 
+            if (Raylib.CheckCollisionPointRec(mouse, _layout.AbilityDestroyTile))
+            {
+                switch (ActionState)
+                {
+                    case ActionState.Reveal:
+                        ActionState = ActionState.Destroy;
+                        break;
+                    case ActionState.Destroy:
+                        ActionState = ActionState.Reveal;
+                        break;
+                }
+                return;
+            }
+
             // Difficulty buttons
             for (int i = 0; i < _layout.DifficultyButtons.Length; i++)
             {
@@ -112,11 +140,26 @@ public sealed class Game
 
         if (Raylib.IsMouseButtonPressed(MouseButton.Left))
         {
-            // Clicking an already-revealed number chords; clicking a hidden cell reveals it.
-            if (_board.Cells[x, y].State == CellState.Revealed)
-                _board.Chord(x, y);
-            else
-                _board.Reveal(x, y);
+            switch (ActionState)
+            {
+                case ActionState.Reveal:
+                    // Clicking an already-revealed number chords; clicking a hidden cell reveals it.
+                    if (_board.Cells[x, y].State == CellState.Revealed)
+                        _board.Chord(x, y);
+                    else
+                        _board.Reveal(x, y);
+                    break;
+                case ActionState.Destroy:
+                    _board.DestroyTile(x, y);
+                    break;
+                default:
+                    // Clicking an already-revealed number chords; clicking a hidden cell reveals it.
+                    if (_board.Cells[x, y].State == CellState.Revealed)
+                        _board.Chord(x, y);
+                    else
+                        _board.Reveal(x, y);
+                    break;
+            }
         }
         else if (Raylib.IsMouseButtonPressed(MouseButton.Right))
         {

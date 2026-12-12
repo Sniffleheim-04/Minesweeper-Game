@@ -117,18 +117,15 @@ public sealed class Renderer
 
     private static void DrawSkillTilesRect(Board board, Layout layout, float elapsed, bool grabbing)
     {
-        // DrawBevel(layout.SkillTilesRect, raised: false, thickness: 3, fill: Theme.Background);
-
         DrawSkillTile(layout.AbilityShield, CellSkill.Shield);
         DrawText(board.SkillShieldCount.ToString() + "/" + board.MaxShieldCount.ToString(), layout.AbilityShield, 15, Theme.Black);
-        DrawSkillTile(layout.AbilityDestroyTile, CellSkill.DestroyTile);
+        DrawAbilityDestroyMine(layout.AbilityDestroyTile);
         DrawSkillTile(layout.AbilityRevealRandomTile, CellSkill.RevealRandomMines);
     }
 
     private static void DrawSkillTile(Rectangle r, CellSkill skill)
     {
         Vector2 mouse = Raylib.GetMousePosition();
-        bool pressed = Raylib.CheckCollisionPointRec(mouse, r) && Raylib.IsMouseButtonDown(MouseButton.Left);
         bool hover = Raylib.CheckCollisionPointRec(mouse, r);
 
         Texture2D texture = skill switch
@@ -137,6 +134,34 @@ public sealed class Renderer
             CellSkill.Shield => Theme.skillTileShieldOn,
             CellSkill.DestroyTile => Theme.skillTileDestroyTileOff,
             CellSkill.RevealRandomMines => Theme.skillTileRevealMinesOn,
+            _ => Theme.hiddenTexture
+        };
+
+        // DrawBevel(r, raised: !pressed, thickness: 3, fill: Theme.Background); 
+        Raylib.DrawTexturePro(
+            texture,
+            new Rectangle(0, 0, texture.Width, texture.Height),
+            r,
+            Vector2.Zero,
+            0f,
+            Color.White
+        );
+
+        if (hover)
+        {
+            DrawHoverOverlay(r);
+        }
+    }
+
+    private static void DrawAbilityDestroyMine(Rectangle r)
+    {
+        Vector2 mouse = Raylib.GetMousePosition();
+        bool hover = Raylib.CheckCollisionPointRec(mouse, r);
+
+        Texture2D texture = Game.ActionState switch
+        {
+            ActionState.Reveal => Theme.skillTileDestroyTileOff,
+            ActionState.Destroy => Theme.skillTileDestroyTileOn,
             _ => Theme.hiddenTexture
         };
 
