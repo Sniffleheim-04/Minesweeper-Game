@@ -301,8 +301,6 @@ public sealed class Board
         stack.Push((startX, startY));
         var cellTraversed = new List<(int X, int Y)>();
 
-        int floodSoundThreshold = 0;
-        bool skillCollected = false;
         bool firstIter = true;
         
         while (stack.Count > 0)
@@ -317,7 +315,6 @@ public sealed class Board
             if (cell.State != CellState.Revealed)
             {
                 _revealedSafeCells++;
-                floodSoundThreshold++;
             }
 
             CellSkill temp = cell.RevealCell(); // Returns the cell skill
@@ -337,7 +334,6 @@ public sealed class Board
                     break;
             }
             
-            if (temp != CellSkill.None) skillCollected = true;
             if (cell.Skill != CellSkill.None) cell.Skill = CellSkill.None;
 
             
@@ -350,13 +346,9 @@ public sealed class Board
 
         }
 
-        // Play the right sound
-        if (skillCollected)
-            _soundManager.RequestSound(SoundPriority.SkillTileGet);
-        else if (floodSoundThreshold > 1)
-            _soundManager.RequestSound(SoundPriority.FloodReveal);
-        else
-            _soundManager.RequestSound(SoundPriority.RevealCell);
+        
+        if (Game.ActionState  == ActionState.Destroy)
+            _soundManager.RequestSound(SoundPriority.SkillTileDestroyTile);
     }
 
     public void FloodRevealMines(int startX, int startY)
@@ -368,32 +360,42 @@ public sealed class Board
         var stack = new Stack<(int X, int Y)>();
         stack.Push((startX, startY));
 
-        int floodSoundThreshold = 0;
+        bool isMine = true;
+        bool firstIter = true;
 
         while (stack.Count > 0)
         {
             var (x, y) = stack.Pop();
             Cell cell = Cells[x, y];
             
-            if (!cell.IsMine) continue;
+            if (!cell.IsMine && firstIter)
+            {
+                isMine = false;
+                cell.RevealCell();
+                _revealedSafeCells++;
+                break;
+            }
+
+            if (cell.State == CellState.Flagged) continue;
 
             cell.State = CellState.Flagged;
+            cell.Skill = CellSkill.None;
             FlagsPlaced++;
-            
 
-            floodSoundThreshold++;
-
+            firstIter = false;
             foreach (var (nx, ny) in Neighbors(x, y))
                 if (Cells[nx, ny].State != CellState.Flagged && Cells[nx, ny].IsMine)
                     stack.Push((nx, ny));
 
         }
 
-        // Play the right sound
-        if (floodSoundThreshold > 1)
-            _soundManager.RequestSound(SoundPriority.FloodReveal);
+        if (isMine)
+            _soundManager.RequestSound(SoundPriority.skillTileRevealMines);
         else
-            _soundManager.RequestSound(SoundPriority.RevealCell);
+            _soundManager.RequestSound(SoundPriority.skillTileRevealMinesWrong);
+
+        _soundManager.PlayPendingSound();
+        CheckWin();
     }
 
     private void CheckWin()

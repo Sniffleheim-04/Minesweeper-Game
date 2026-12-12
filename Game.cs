@@ -73,14 +73,34 @@ public sealed class Game
 
     private void HandleKeyboard()
     {
-        if (Raylib.IsKeyPressed(KeyboardKey.R) || Raylib.IsKeyPressed(KeyboardKey.F2))
-            NewGame();
-        else if (Raylib.IsKeyPressed(KeyboardKey.One))
-            SetDifficulty(Difficulty.Beginner);
-        else if (Raylib.IsKeyPressed(KeyboardKey.Two))
-            SetDifficulty(Difficulty.Intermediate);
-        else if (Raylib.IsKeyPressed(KeyboardKey.Three))
-            SetDifficulty(Difficulty.Expert);
+        switch (true)
+        {
+            case true when Raylib.IsKeyPressed(KeyboardKey.R):
+                NewGame();
+                break;
+
+            case true when Raylib.IsKeyPressed(KeyboardKey.F1):
+                SetDifficulty(Difficulty.Beginner);
+                break;
+
+            case true when Raylib.IsKeyPressed(KeyboardKey.F2):
+                SetDifficulty(Difficulty.Intermediate);
+                break;
+
+            case true when Raylib.IsKeyPressed(KeyboardKey.F3):
+                SetDifficulty(Difficulty.Expert);
+                break;
+
+            case true when Raylib.IsKeyPressed(KeyboardKey.Q):
+                if (_board.RevealMinesCount > 0)
+                    StateMachine(ActionState, ActionTrigger.AbilityRevealRandomTile);
+                break;
+
+            case true when Raylib.IsKeyPressed(KeyboardKey.W):
+                if (_board.DestroyTileCount > 0)
+                    StateMachine(ActionState, ActionTrigger.AbilityDestroyTile);
+                break;
+        }
     }
 
     private void HandleMouse()

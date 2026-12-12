@@ -9,11 +9,14 @@ public enum SoundPriority
         FlagPlace = 2,
         FlagRemove = 3,
         FloodReveal = 4,
-        MineExplode = 10,
-        Win = 11,
+        MineExplode = 15,
+        Win = 16,
         SkillTileAppear = 5,
         SkillTileGet = 6,
-        SkillTileShield = 7
+        SkillTileShield = 7,
+        SkillTileDestroyTile = 8,
+        skillTileRevealMines = 10,
+        skillTileRevealMinesWrong = 9
     }
 
 public class SoundManager
@@ -66,6 +69,18 @@ public class SoundManager
             case SoundPriority.SkillTileShield:
                 PlaySound(SoundPriority.SkillTileShield);
                 break;
+
+            case SoundPriority.SkillTileDestroyTile:
+                PlaySound(SoundPriority.SkillTileDestroyTile);
+                break;
+
+            case SoundPriority.skillTileRevealMines:
+                PlaySound(SoundPriority.skillTileRevealMines);
+                break;
+
+            case SoundPriority.skillTileRevealMinesWrong:
+                PlaySound(SoundPriority.skillTileRevealMinesWrong);
+                break;
         }
 
         _pendingSound = SoundPriority.None;
@@ -89,6 +104,9 @@ public class SoundManager
             SoundPriority.SkillTileAppear => Theme.skillTileAppear,
             SoundPriority.SkillTileGet => Theme.skillTileGet,
             SoundPriority.SkillTileShield => Theme.skillTileShield,
+            SoundPriority.SkillTileDestroyTile => Theme.skillTileDestroyTileSound,
+            SoundPriority.skillTileRevealMines => Theme.skillTileRevealMinesSound,
+            SoundPriority.skillTileRevealMinesWrong => Theme.skillTileRevealMinesWrongSound,
             SoundPriority.None => Theme.cellReveal,
             _ => Theme.cellReveal
         };

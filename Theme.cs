@@ -135,6 +135,9 @@ public static class Theme
     public static Sound skillTileAppear;
     public static Sound skillTileGet;
     public static Sound skillTileShield;
+    public static Sound skillTileRevealMinesSound;
+    public static Sound skillTileRevealMinesWrongSound;
+    public static Sound skillTileDestroyTileSound;
 
     public static void InitSoundAssets()
     {
@@ -147,5 +150,8 @@ public static class Theme
         skillTileAppear = Raylib.LoadSound("assets/sound/skill_tile_appear.wav");
         skillTileGet = Raylib.LoadSound("assets/sound/skill_tile_get.wav");
         skillTileShield = Raylib.LoadSound("assets/sound/skill_tile_shield.wav");
+        skillTileRevealMinesSound = Raylib.LoadSound("assets/sound/skill_reveal_mines.wav");
+        skillTileRevealMinesWrongSound = Raylib.LoadSound("assets/sound/skill_reveal_mines_wrong.wav");
+        skillTileDestroyTileSound = Raylib.LoadSound("assets/sound/skill_destroy_tile.wav");
     }
 }
