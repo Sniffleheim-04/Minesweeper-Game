@@ -65,7 +65,6 @@ public sealed class Game
 
     private void Update()
     {
-        Console.WriteLine(ActionState.ToString());
         HandleKeyboard();
         HandleMouse();
         UpdateTimer();
