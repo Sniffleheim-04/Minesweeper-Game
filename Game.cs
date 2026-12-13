@@ -260,6 +260,7 @@ public sealed class Game
 
     private void NewGame()
     {
+        ActionState = ActionState.Reveal;
         _board = new Board(_difficulty);
         _elapsed = 0f;
         _resultHandled = false;
