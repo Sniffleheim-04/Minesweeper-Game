@@ -18,8 +18,9 @@ If the pinned Raylib-cs version can't be restored, run `dotnet add package Rayli
 | Left click (hidden cell)       | Reveal (first click is always safe)      |
 | Right click                    | Flag / unflag                            |
 | Left click on a number, or middle click | Chord (open neighbours when flags match) |
-| Smiley face, `R` or `F2`       | New game                                 |
-| `1` / `2` / `3` or toolbar     | Beginner / Intermediate / Expert         |
+| Smiley face, `R`        | New game                                 |
+| `F1` / `F2` / `F3` or toolbar     | Beginner / Intermediate / Expert         |
+| `1`, `3` or button | Flag Reveal, Destroy Tile |
 
 ## Files
 
@@ -34,5 +35,6 @@ If the pinned Raylib-cs version can't be restored, run `dotnet add package Rayli
 | `Renderer.cs`    | All drawing (grid, flags, mines, face, counters)        |
 | `Theme.cs`       | Colour palette                                          |
 | `HighScores.cs`  | Best times saved per difficulty                         |
+| `SoundManager.cs`  | Handles sound priority and playing sound                        |
 
 Best times are stored in `highscores.txt` under your local app data folder.
