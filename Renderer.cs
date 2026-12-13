@@ -22,7 +22,7 @@ public sealed class Renderer
 
         DrawToolbar(layout, difficulty);
         DrawHeader(board, layout, elapsed, mouseHeldOnGrid);
-        DrawSkillTilesRect(board, layout, elapsed, mouseHeldOnGrid);
+        DrawSkillTilesRect(board, layout);
         DrawGrid(board, layout, hover);
         DrawFooter(board, layout, difficulty, elapsed, best, newBest);
 
@@ -99,15 +99,16 @@ public sealed class Renderer
 
     #region Skill Tiles
 
-    private static void DrawSkillTilesRect(Board board, Layout layout, float elapsed, bool grabbing)
+    private static void DrawSkillTilesRect(Board board, Layout layout)
     {
         DrawSkillTile(layout.AbilityShield, CellSkill.Shield);
-        DrawText(board.SkillShieldCount.ToString() + "/" + board.MaxShieldCount.ToString(), layout.AbilityShield, 15, Theme.White);
+        DrawText(board.SkillShieldCount.ToString(), layout.AbilityShield, 15, (board.SkillShieldCount == board.MaxShieldCount) ? Theme.Yellow : Theme.White);
+        
         DrawAbilityDestroyMine(layout.AbilityDestroyTile);
-        DrawText(board.DestroyTileCount.ToString() + "/" + board.MaxDestroyTileCount.ToString(), layout.AbilityDestroyTile, 15, Theme.White);
+        DrawText(board.DestroyTileCount.ToString(), layout.AbilityDestroyTile, 15, (board.DestroyTileCount == board.MaxDestroyTileCount) ? Theme.Yellow : Theme.White);
 
         DrawAbilityRevealMines(layout.AbilityRevealRandomTile);
-        DrawText(board.RevealMinesCount.ToString() + "/" + board.MaxRevealMinesCount.ToString(), layout.AbilityRevealRandomTile, 15, Theme.White);
+        DrawText(board.RevealMinesCount.ToString(), layout.AbilityRevealRandomTile, 15, (board.RevealMinesCount == board.MaxRevealMinesCount) ? Theme.Yellow : Theme.White);
 
     }
 
@@ -188,19 +189,19 @@ public sealed class Renderer
 
                 if (cell.State == CellState.Revealed)
                 {
-                    DrawRevealedBackground(r, Theme.RevealedCell);
+                    DrawRevealedBackground(r);
                     if (cell.AdjacentMines > 0) DrawNumber(r, cell.AdjacentMines, cell);
                 }
                 else if (lost && cell.IsMine && cell.State != CellState.Flagged)
                 {
                     // Show all remaining mines after a loss.
-                    DrawRevealedBackground(r, cell.Exploded ? Theme.ExplodedCell : Theme.RevealedCell);
+                    DrawRevealedBackground(r);
                     DrawMine(r);
                 }
                 else if (lost && cell.State == CellState.Flagged && !cell.IsMine)
                 {
                     // Wrong flag: mine drawn with a red cross.
-                    DrawRevealedBackground(r, Theme.RevealedCell);
+                    DrawRevealedBackground(r);
                     DrawMine(r);
                     DrawCross(r);
                 }
@@ -209,14 +210,14 @@ public sealed class Renderer
                     bool hot = hover.HasValue && hover.Value.X == x && hover.Value.Y == y
                                && board.Status is GameStatus.Ready or GameStatus.Playing;
 
-                    DrawCell(r, raised: hot, cell, board, layout);
+                    DrawCell(r, raised: hot, cell, board);
                     if (cell.State == CellState.Flagged) DrawFlag(r);
                 }
             }
         }
     }
 
-    private static void DrawCell(Rectangle r, bool raised, Cell cell, Board board, Layout layout)
+    private static void DrawCell(Rectangle r, bool raised, Cell cell, Board board)
     {
         Texture2D texture = cell.Skill switch
         {
@@ -239,7 +240,7 @@ public sealed class Renderer
         }
     }
 
-    private static void DrawRevealedBackground(Rectangle r, Color fill)
+    private static void DrawRevealedBackground(Rectangle r)
     {
         DrawTexture(Theme.openTexture, r);
     }
@@ -333,7 +334,10 @@ public sealed class Renderer
 
     private static void DrawText(string text, Rectangle r, int size, Color color)
     {
-        Raylib.DrawText(text, (int) r.X + 5, (int) r.Y + 5, size, color);
+        Vector2 pos = new Vector2((int) r.X + 5, (int) r.Y + 5);
+        Vector2 posOffset = new Vector2((int) r.X + 5 + 2, (int) r.Y + 5 + 2);
+        Raylib.DrawTextEx(Theme.customFont, text, posOffset, size, 2, Theme.Black);
+        Raylib.DrawTextEx(Theme.customFont, text, pos, size, 2, color);
     }
 
     private static void DrawHoverOverlay(Rectangle r)

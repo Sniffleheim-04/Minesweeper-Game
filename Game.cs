@@ -45,6 +45,7 @@ public sealed class Game
         Raylib.SetAudioStreamBufferSizeDefault(1024); 
         Raylib.InitAudioDevice();
         Theme.InitSoundAssets();
+        Theme.InitFontAssets();
         Raylib.SetWindowIcon(Theme.icon);
         Raylib.UnloadImage(Theme.icon);
         Raylib.SetTargetFPS(60);

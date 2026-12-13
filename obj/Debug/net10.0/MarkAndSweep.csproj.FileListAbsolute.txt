@@ -67,3 +67,4 @@ C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\images\skill
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\skill_destroy_tile.wav
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\skill_reveal_mines.wav
 C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\sound\skill_reveal_mines_wrong.wav
+C:\Conundrum\Programming\C#\Mark-and-Sweep\bin\Debug\net10.0\assets\fonts\PIXELFONT.ttf

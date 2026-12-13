@@ -30,6 +30,7 @@ public static class Theme
     public static readonly Color White = new(255, 255, 255, 255);
     public static readonly Color Red = new(220, 30, 30, 255);
     public static readonly Color Yellow = new(255, 215, 0, 255);
+    public static readonly Color Orange = new(255, 165, 0, 255);
 
     public static readonly Color DisplayBackground = new(20, 0, 0, 255);
     public static readonly Color DisplayText = new(255, 40, 40, 255);
@@ -153,5 +154,13 @@ public static class Theme
         skillTileRevealMinesSound = Raylib.LoadSound("assets/sound/skill_reveal_mines.wav");
         skillTileRevealMinesWrongSound = Raylib.LoadSound("assets/sound/skill_reveal_mines_wrong.wav");
         skillTileDestroyTileSound = Raylib.LoadSound("assets/sound/skill_destroy_tile.wav");
+    }
+
+    public static Font customFont;
+
+    public static void InitFontAssets()
+    {
+        customFont = Raylib.LoadFontEx("assets/fonts/PIXELFONT.ttf", 48, null, 0);
+        Raylib.SetTextureFilter(customFont.Texture, TextureFilter.Bilinear);
     }
 }
