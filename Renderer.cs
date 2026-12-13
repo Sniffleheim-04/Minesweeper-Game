@@ -57,8 +57,6 @@ public sealed class Renderer
 
     private static void DrawHeader(Board board, Layout layout, float elapsed, bool grabbing)
     {
-        // DrawBevel(layout.HeaderRect, raised: false, thickness: 3, fill: Theme.Background);
-
         DrawCounter(layout.MineCounter, board.MinesRemaining);
         DrawCounter(layout.TimerRect, Math.Min(999, (int)elapsed));
 
@@ -83,25 +81,11 @@ public sealed class Renderer
         switch (masterVolume)
         {
             case 0.0f:
-                Raylib.DrawTexturePro(
-                    Theme.masterVolumeOff,
-                    new Rectangle(0, 0, Theme.faceDeadTexture.Width, Theme.faceDeadTexture.Height),
-                    r,
-                    Vector2.Zero,
-                    0f,
-                    Color.White
-                );
+                DrawTexture(Theme.masterVolumeOff, r);
                 break;
 
             case 1.0f:
-                Raylib.DrawTexturePro(
-                    Theme.masterVolumeOn,
-                    new Rectangle(0, 0, Theme.faceCoolTexture.Width, Theme.faceCoolTexture.Height),
-                    r,
-                    Vector2.Zero,
-                    0f,
-                    Color.White
-                );
+                DrawTexture(Theme.masterVolumeOn, r);
                 break;
         }
 
@@ -141,15 +125,7 @@ public sealed class Renderer
             _ => Theme.hiddenTexture
         };
 
-        // DrawBevel(r, raised: !pressed, thickness: 3, fill: Theme.Background); 
-        Raylib.DrawTexturePro(
-            texture,
-            new Rectangle(0, 0, texture.Width, texture.Height),
-            r,
-            Vector2.Zero,
-            0f,
-            Color.White
-        );
+        DrawTexture(texture, r);
 
         if (hover)
         {
@@ -168,14 +144,7 @@ public sealed class Renderer
             _ => Theme.skillTileDestroyTileOff
         };
 
-        Raylib.DrawTexturePro(
-            texture,
-            new Rectangle(0, 0, texture.Width, texture.Height),
-            r,
-            Vector2.Zero,
-            0f,
-            Color.White
-        );
+        DrawTexture(texture, r);
 
         if (hover)
         {
@@ -194,14 +163,7 @@ public sealed class Renderer
             _ => Theme.skillTileRevealMinesOff
         };
 
-        Raylib.DrawTexturePro(
-            texture,
-            new Rectangle(0, 0, texture.Width, texture.Height),
-            r,
-            Vector2.Zero,
-            0f,
-            Color.White
-        );
+        DrawTexture(texture, r);
 
         if (hover)
         {
@@ -265,14 +227,7 @@ public sealed class Renderer
             _ => Theme.hiddenTexture
         };
 
-        Raylib.DrawTexturePro(
-            texture,
-            new Rectangle(0, 0, texture.Width, texture.Height),
-            r,
-            Vector2.Zero,
-            0f,
-            Color.White
-        );
+        DrawTexture(texture, r);
 
         // Check if cursor is hovering over tile
         if (raised)
@@ -286,14 +241,7 @@ public sealed class Renderer
 
     private static void DrawRevealedBackground(Rectangle r, Color fill)
     {
-        Raylib.DrawTexturePro(
-            Theme.openTexture,
-            new Rectangle(0, 0, Theme.openTexture.Width, Theme.openTexture.Height),
-            r,
-            Vector2.Zero,
-            0f,
-            Color.White
-        );
+        DrawTexture(Theme.openTexture, r);
     }
 
     private static void DrawNumber(Rectangle r, int n, Cell cell)
@@ -316,62 +264,24 @@ public sealed class Renderer
         if (texture.Id == 0) return;
 
         if (!cell.IsUnknownTile)
-        {
-            Raylib.DrawTexturePro(
-                texture,
-                new Rectangle(0, 0, texture.Width, texture.Height),
-                r,
-                Vector2.Zero,
-                0f,
-                Color.White
-            );
-        } else
-        {
-            Raylib.DrawTexturePro(
-                unknownTile,
-                new Rectangle(0, 0, texture.Width, texture.Height),
-                r,
-                Vector2.Zero,
-                0f,
-                Color.White
-            );
-        }
+            DrawTexture(texture, r);
+        else
+            DrawTexture(unknownTile, r);
     }
 
     private static void DrawFlag(Rectangle r)
     {
-        Raylib.DrawTexturePro(
-        Theme.flagTexture,
-        new Rectangle(0, 0, Theme.flagTexture.Width, Theme.flagTexture.Height),
-        r,
-        Vector2.Zero,
-        0f,
-        Color.White
-    );
+        DrawTexture(Theme.flagTexture, r);
     }
 
     private static void DrawMine(Rectangle r)
     {
-        Raylib.DrawTexturePro(
-            Theme.mineTexture,
-            new Rectangle(0, 0, Theme.mineTexture.Width, Theme.mineTexture.Height),
-            r,
-            Vector2.Zero,
-            0f,
-            Color.White
-        );
+        DrawTexture(Theme.mineTexture, r);
     }
 
     private static void DrawCross(Rectangle r)
     {
-        Raylib.DrawTexturePro(
-            Theme.wrongTexture,
-            new Rectangle(0, 0, Theme.wrongTexture.Width, Theme.wrongTexture.Height),
-            r,
-            Vector2.Zero,
-            0f,
-            Color.White
-        );
+        DrawTexture(Theme.wrongTexture, r);
     }
 
     #endregion
@@ -415,20 +325,6 @@ public sealed class Renderer
 
     #region Helpers
 
-    private static void DrawBevel(Rectangle r, bool raised, int thickness, Color fill)
-    {
-        Raylib.DrawRectangleRec(r, fill);
-
-        Color hi = raised ? Theme.BevelLight : Theme.BevelDark;
-        Color lo = raised ? Theme.BevelDark : Theme.BevelLight;
-        int x = (int)r.X, y = (int)r.Y, w = (int)r.Width, h = (int)r.Height, t = thickness;
-
-        Raylib.DrawRectangle(x, y, w, t, hi);           // top
-        Raylib.DrawRectangle(x, y, t, h, hi);           // left
-        Raylib.DrawRectangle(x, y + h - t, w, t, lo);   // bottom
-        Raylib.DrawRectangle(x + w - t, y, t, h, lo);   // right
-    }
-
     private static void DrawCenteredText(string text, Rectangle r, int size, Color color)
     {
         int w = Raylib.MeasureText(text, size);
@@ -440,40 +336,6 @@ public sealed class Renderer
         Raylib.DrawText(text, (int) r.X + 5, (int) r.Y + 5, size, color);
     }
 
-    /// <summary>Raylib culls triangles with the wrong winding, so draw both windings.</summary>
-    private static void FillTriangle(Vector2 a, Vector2 b, Vector2 c, Color color)
-    {
-        Raylib.DrawTriangle(a, b, c, color);
-        Raylib.DrawTriangle(a, c, b, color);
-    }
-
-    private static void DrawX(Vector2 c, float size)
-    {
-        Raylib.DrawLineEx(new Vector2(c.X - size, c.Y - size), new Vector2(c.X + size, c.Y + size), 2, Theme.Black);
-        Raylib.DrawLineEx(new Vector2(c.X - size, c.Y + size), new Vector2(c.X + size, c.Y - size), 2, Theme.Black);
-    }
-
-    /// <summary>Polyline arc; angles in degrees, 0 = right, 90 = down (screen coordinates).</summary>
-    private static void DrawArc(Vector2 center, float radius, float startDeg, float endDeg, float thickness, Color color)
-    {
-        const int segments = 12;
-        Vector2 prev = ArcPoint(center, radius, startDeg);
-
-        for (int i = 1; i <= segments; i++)
-        {
-            float angle = startDeg + (endDeg - startDeg) * i / segments;
-            Vector2 next = ArcPoint(center, radius, angle);
-            Raylib.DrawLineEx(prev, next, thickness, color);
-            prev = next;
-        }
-    }
-
-    private static Vector2 ArcPoint(Vector2 center, float radius, float degrees)
-    {
-        float rad = degrees * MathF.PI / 180f;
-        return new Vector2(center.X + MathF.Cos(rad) * radius, center.Y + MathF.Sin(rad) * radius);
-    }
-
     private static void DrawHoverOverlay(Rectangle r)
     {
         Color hoverColor = new Color(255, 255, 255, 75);
@@ -481,5 +343,19 @@ public sealed class Renderer
         Raylib.DrawRectangleRec(r, hoverColor);
     }
 
+    private static void DrawTexture(Texture2D texture, Rectangle r)
+    {
+        Raylib.DrawTexturePro(
+            texture,
+            new Rectangle(0, 0, texture.Width, texture.Height),
+            r,
+            Vector2.Zero,
+            0f,
+            Color.White
+        );
+    }
+
     #endregion
+
+
 }
