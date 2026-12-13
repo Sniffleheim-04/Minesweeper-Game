@@ -118,12 +118,12 @@ public sealed class Renderer
     private static void DrawSkillTilesRect(Board board, Layout layout, float elapsed, bool grabbing)
     {
         DrawSkillTile(layout.AbilityShield, CellSkill.Shield);
-        DrawText(board.SkillShieldCount.ToString() + "/" + board.MaxShieldCount.ToString(), layout.AbilityShield, 15, Theme.Black);
+        DrawText(board.SkillShieldCount.ToString() + "/" + board.MaxShieldCount.ToString(), layout.AbilityShield, 15, Theme.White);
         DrawAbilityDestroyMine(layout.AbilityDestroyTile);
-        DrawText(board.DestroyTileCount.ToString() + "/" + board.MaxDestroyTileCount.ToString(), layout.AbilityDestroyTile, 15, Theme.Black);
+        DrawText(board.DestroyTileCount.ToString() + "/" + board.MaxDestroyTileCount.ToString(), layout.AbilityDestroyTile, 15, Theme.White);
 
         DrawAbilityRevealMines(layout.AbilityRevealRandomTile);
-        DrawText(board.RevealMinesCount.ToString() + "/" + board.MaxRevealMinesCount.ToString(), layout.AbilityRevealRandomTile, 15, Theme.Black);
+        DrawText(board.RevealMinesCount.ToString() + "/" + board.MaxRevealMinesCount.ToString(), layout.AbilityRevealRandomTile, 15, Theme.White);
 
     }
 
