@@ -57,6 +57,7 @@ public sealed class Game
         }
 
         Raylib.CloseAudioDevice();
+        Raylib.UnloadFont(Theme.customFont);
         Raylib.CloseWindow();
     }
 
