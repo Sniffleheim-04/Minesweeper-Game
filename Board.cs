@@ -45,7 +45,7 @@ public sealed class Board
         set => _skillDestroyTileCount = Math.Clamp(value, 0, MaxShieldCount);
     }
 
-    private int _skillRevealMinesCount;
+    private int _skillRevealMinesCount = 3;
     public int MaxRevealMinesCount = 3;
     public int RevealMinesCount
     {
@@ -371,8 +371,7 @@ public sealed class Board
             if (!cell.IsMine && firstIter)
             {
                 isMine = false;
-                cell.RevealCell();
-                _revealedSafeCells++;
+                FloodReveal(x, y);
                 break;
             }
 
