@@ -412,6 +412,8 @@ public sealed class Board
         {
             if (cell.IsMine && cell.State != CellState.Flagged)
                 cell.State = CellState.Flagged;
+            if (cell.IsUnknownTile)
+                cell.IsUnknownTile = false;
         }
         FlagsPlaced = MineCount;
     }
