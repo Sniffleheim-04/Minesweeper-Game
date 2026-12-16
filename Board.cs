@@ -45,7 +45,7 @@ public sealed class Board
         set => _skillDestroyTileCount = Math.Clamp(value, 0, MaxShieldCount);
     }
 
-    private int _skillRevealMinesCount = 3;
+    private int _skillRevealMinesCount;
     public int MaxRevealMinesCount = 3;
     public int RevealMinesCount
     {
