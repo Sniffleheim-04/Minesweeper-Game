@@ -9,14 +9,14 @@ public enum SoundPriority
         FlagPlace = 2,
         FlagRemove = 3,
         FloodReveal = 4,
-        MineExplode = 15,
-        Win = 16,
         SkillTileAppear = 5,
         SkillTileGet = 6,
         SkillTileShield = 7,
         SkillTileDestroyTile = 8,
+        skillTileRevealMinesWrong = 9,
         skillTileRevealMines = 10,
-        skillTileRevealMinesWrong = 9
+        MineExplode = 11,
+        Win = 12
     }
 
 public class SoundManager
