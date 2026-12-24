@@ -346,8 +346,7 @@ public sealed class Board
 
         }
 
-        
-        if (Game.ActionState  == ActionState.Destroy)
+        if (Game.ActionState == ActionState.Destroy)
             _soundManager.RequestSound(SoundPriority.SkillTileDestroyTile);
     }
 
@@ -385,7 +384,6 @@ public sealed class Board
             foreach (var (nx, ny) in Neighbors(x, y))
                 if (Cells[nx, ny].State != CellState.Flagged && Cells[nx, ny].IsMine)
                     stack.Push((nx, ny));
-
         }
 
         if (isMine)
