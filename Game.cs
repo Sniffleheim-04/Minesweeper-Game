@@ -17,7 +17,9 @@ public enum ActionTrigger
     AbilityShield
 }
 
-/// <summary>Owns the window, the game loop, input handling and the timer.</summary>
+/// <summary>
+/// Owns the window, the game loop, input handling and the timer.
+/// </summary>
 public sealed class Game
 {
     private readonly HighScores _scores = new();
@@ -216,7 +218,9 @@ public sealed class Game
             _elapsed += Raylib.GetFrameTime();
     }
 
-    /// <summary>Runs once when a game ends: records the time on a win.</summary>
+    /// <summary>
+    /// Runs once when a game ends: records the time on a win.
+    /// </summary>
     private void HandleResult()
     {
         if (_resultHandled) return;
