@@ -334,15 +334,15 @@ public sealed class Renderer
 
     private static void DrawText(string text, Rectangle r, int size, Color color)
     {
-        Vector2 pos = new Vector2((int) r.X + 5, (int) r.Y + 5);
-        Vector2 posOffset = new Vector2((int) r.X + 5 + 2, (int) r.Y + 5 + 2);
+        Vector2 pos = new((int) r.X + 5, (int) r.Y + 5);
+        Vector2 posOffset = new((int) r.X + 5 + 2, (int) r.Y + 5 + 2);
         Raylib.DrawTextEx(Theme.customFont, text, posOffset, size, 2, Theme.Black);
         Raylib.DrawTextEx(Theme.customFont, text, pos, size, 2, color);
     }
 
     private static void DrawHoverOverlay(Rectangle r)
     {
-        Color hoverColor = new Color(255, 255, 255, 75);
+        Color hoverColor = new(255, 255, 255, 75);
 
         Raylib.DrawRectangleRec(r, hoverColor);
     }
