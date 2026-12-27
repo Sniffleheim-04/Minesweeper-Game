@@ -11,6 +11,18 @@ dotnet run
 
 If the pinned Raylib-cs version can't be restored, run `dotnet add package Raylib-cs` to pull the latest.
 
+## Features
+
+Uses base minesweeper mechanic with the addition of interesting abilities called 'Skill Tiles' to add more flavor to a typical game of minesweeper.
+
+| Skill                          | Description                              |
+|--------------------------------|------------------------------------------|
+| ![sample-image](assets/images/skill_destroy_tile_off.png) Destroy Tile | When active, allows the player to destroy a single tile, regardless of whether it has a mine or not (Consumes 1 charge). |
+|![sample-image](assets/images/skill_reveal_mines_off.png) Reveal Mines | When active, allows the player to click on a mine to immediately flag target mine and chain towards adjacent mines (Consumes 1 charge). |
+| ![sample-image](assets/images/skill_shield_on.png) Shield | Always active, if the player has a charge and accidentally clicks on a mine, consumes a charge in order to destroy the mine instead. |
+
+Moreover, ![sample-image](assets/images/unknown_tile.png) hidden tiles exist to abstract the number of adjacent mines which allows for difficulty in the game and incentivises players to be more careful and strategic when utilizing skill tiles.
+
 ## Controls
 
 | Input                          | Action                                   |
