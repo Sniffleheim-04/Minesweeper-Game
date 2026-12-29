@@ -28,6 +28,12 @@ public sealed class Board
 
     // SKILL TILES
     public bool SkillTilesCanBeSpawned = false;
+    private int _skillAppearChance = 20;
+    public int SkillAppearChance
+    {
+        get => _skillAppearChance;
+        set => _skillAppearChance = Math.Clamp(value, 0, 100);
+    }
 
     private int _skillShieldCount;
     public int MaxShieldCount = 3;
@@ -491,9 +497,9 @@ public sealed class Board
         int chance = (int) _rng.NextInt64(0, 100);
         if (Status != GameStatus.Playing || Status == GameStatus.Won || Status == GameStatus.Lost) return;
         if (!SkillTilesCanBeSpawned) return;
-        if (chance <= 0) return;
+        if (chance >= SkillAppearChance) return;
 
-        List<Cell> availableCells = new List<Cell>();
+        List<Cell> availableCells = [];
         int maxSkillTiles = 5;
         int currentSkillTiles = 0;
         
